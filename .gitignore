@@ -1,0 +1,29 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporales y respaldos locales
+*.tmp
+*.bak
+*.old
+~*
+
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+.cache/
+
+# Archivos locales sensibles
+.env
+.env.*
+!.env.example
+secrets/
+credentials/

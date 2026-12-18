@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía estratégica 360° v3 — Proyecto Editorial ANDES (digital primero)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rock-950:#141C18; --rock-900:#1A2420; --rock-850:#20302A; --rock-800:#263A32; --rock-750:#2E463C;
+    --line:#3A5347; --paper:#EFE7D6; --paper-dim:#AEA790; --paper-faint:#7C8479;
+    --ochre:#CC8145; --ochre-dim:#8A5C36; --glacier:#6FADA6; --puna:#93A25E; --gold:#DCB25A; --alert:#C15A45;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
+  body{
+    margin:0; background:var(--rock-950);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(204,129,69,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 10%, rgba(111,173,166,0.08), transparent 60%);
+    color:var(--paper); font-family:'Karla', sans-serif; line-height:1.6; font-size:16px;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:600; margin:0 0 .4em; color:var(--paper);}
+  a{color:var(--glacier);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem;
+    color:var(--ochre); display:flex; align-items:center; gap:.6em; margin-bottom:.9em;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--ochre); display:inline-block;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  .wrap-wide{max-width:1160px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  #topnav{position:sticky; top:0; z-index:50; background:rgba(20,28,24,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  #topnav .bar{max-width:1160px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  #topnav .brand{font-family:'Fraunces', serif; font-weight:700; letter-spacing:.02em; font-size:1.05rem;}
+  #topnav .brand span{color:var(--ochre);}
+  #toc-btn{font-family:'IBM Plex Mono', monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; background:transparent; color:var(--paper); border:1px solid var(--line); border-radius:100px; padding:8px 16px; cursor:pointer;}
+  #toc-btn:hover{border-color:var(--ochre); color:var(--ochre);}
+  #toc-panel{display:none; border-top:1px solid var(--line); background:var(--rock-900);}
+  #toc-panel.open{display:block;}
+  #toc-panel .grid{max-width:1160px; margin:0 auto; padding:18px 24px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:6px 20px;}
+  #toc-panel a{display:block; color:var(--paper-dim); text-decoration:none; font-size:.86rem; padding:5px 0; border-bottom:1px dotted transparent;}
+  #toc-panel a:hover{color:var(--gold); border-color:var(--gold);}
+  #toc-panel .n{color:var(--ochre); font-family:'IBM Plex Mono',monospace; font-size:.75rem; margin-right:.5em;}
+  @media (max-width:720px){ #toc-panel .grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* HERO */
+  header.hero{padding:76px 24px 56px;}
+  header.hero .kicker{font-family:'IBM Plex Mono',monospace; color:var(--glacier); text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; margin-bottom:18px;}
+  header.hero h1{font-size:clamp(2.6rem,7vw,4.6rem); line-height:1.02; letter-spacing:-.01em; max-width:820px;}
+  header.hero h1 em{font-style:italic; color:var(--ochre); font-weight:500;}
+  header.hero p.lead{font-size:1.15rem; color:var(--paper-dim); max-width:660px; margin-top:18px;}
+  .committee{margin-top:36px; display:flex; flex-wrap:wrap; gap:8px;}
+  .committee span{font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; color:var(--paper-faint); border:1px solid var(--line); border-radius:100px; padding:5px 12px;}
+  .meta-strip{margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .meta-strip div.c{padding:16px 18px; border-right:1px solid var(--line);}
+  .meta-strip div.c:last-child{border-right:none;}
+  .meta-strip .k{font-family:'IBM Plex Mono',monospace; font-size:.66rem; text-transform:uppercase; color:var(--paper-faint); letter-spacing:.08em;}
+  .meta-strip .v{font-family:'Fraunces',serif; font-size:1.4rem; color:var(--gold); margin-top:4px;}
+  @media (max-width:720px){ .meta-strip{grid-template-columns:repeat(2,1fr);} .meta-strip div.c{border-bottom:1px solid var(--line);} }
+
+  /* SECTIONS */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  section h2{font-size:clamp(1.7rem,3.6vw,2.4rem);}
+  section .subtitle{color:var(--paper-dim); max-width:700px; margin-bottom:32px; font-size:1.02rem;}
+  .card{background:var(--rock-850); border:1px solid var(--line); border-radius:var(--radius); padding:24px;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  @media (max-width:860px){ .grid-3,.grid-4{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;} }
+  .card h3{font-size:1.05rem; color:var(--gold); margin-bottom:.5em;}
+  .card p{color:var(--paper-dim); font-size:.94rem; margin:0;}
+  .card .tag{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.65rem; text-transform:uppercase; color:var(--ochre); letter-spacing:.06em; margin-bottom:10px;}
+  ul.plain{padding-left:18px; color:var(--paper-dim); margin:0; font-size:.93rem;}
+  ul.plain li{margin-bottom:8px;}
+  ul.plain li b{color:var(--paper);}
+  .note{color:var(--paper-faint); font-size:.8rem; margin-top:14px;}
+  .callout{border-left:3px solid var(--gold); background:rgba(220,178,90,.07); padding:16px 20px; border-radius:0 var(--radius) var(--radius) 0; color:var(--paper-dim); font-size:.93rem; margin-top:22px;}
+  .callout b{color:var(--paper);}
+
+  /* PIPELINE (formatos) */
+  .pipeline{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:stretch; margin:8px 0 26px;}
+  .pipeline .step{background:var(--rock-850); border:1px solid var(--line); border-radius:var(--radius); padding:20px;}
+  .pipeline .step .phase{font-family:'IBM Plex Mono',monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.07em; color:var(--ochre);}
+  .pipeline .step h3{margin:.3em 0 .4em; font-size:1.15rem; color:var(--paper);}
+  .pipeline .step p{margin:0; font-size:.88rem; color:var(--paper-dim);}
+  .pipeline .step.now{border-color:var(--gold); background:linear-gradient(160deg, rgba(220,178,90,.12), var(--rock-850));}
+  .pipeline .step.later{border-style:dashed; opacity:.9;}
+  .pipeline .arrow{align-self:center; color:var(--ochre); font-family:'IBM Plex Mono',monospace; font-size:1.2rem;}
+  @media (max-width:820px){ .pipeline{grid-template-columns:1fr;} .pipeline .arrow{transform:rotate(90deg); justify-self:center;} }
+
+  /* QUIPU */
+  .quipu-wrap{background:var(--rock-900); border:1px solid var(--line); border-radius:var(--radius); padding:32px 24px 12px; overflow-x:auto;}
+  .quipu-caption{font-size:.84rem; color:var(--paper-faint); margin-top:8px; padding-bottom:8px;}
+  .score-table{width:100%; border-collapse:collapse; margin-top:28px; font-size:.92rem;}
+  .score-table th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--paper-faint); padding:8px 10px; border-bottom:1px solid var(--line);}
+  .score-table td{padding:10px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--paper-dim);}
+  .score-table td.area{color:var(--paper); font-weight:600;}
+  .score-table td.num{font-family:'IBM Plex Mono',monospace; text-align:center; font-size:1rem; white-space:nowrap;}
+  .score-pill{display:inline-block; min-width:2.6em; text-align:center; padding:2px 8px; border-radius:100px; font-weight:600;}
+  .s-high{background:rgba(147,162,94,.18); color:var(--puna);}
+  .s-mid{background:rgba(220,178,90,.18); color:var(--gold);}
+  .s-low{background:rgba(193,90,69,.18); color:var(--alert);}
+  .delta{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--paper-faint); margin-left:6px;}
+  .overall-band{display:flex; align-items:baseline; gap:18px; margin-top:22px; padding-top:22px; border-top:1px dashed var(--line);}
+  .overall-band .big{font-family:'Fraunces',serif; font-size:2.6rem; color:var(--gold);}
+
+  /* TABLES */
+  table.data{width:100%; border-collapse:collapse; font-size:.9rem;}
+  table.data th{text-align:left; background:var(--rock-800); font-family:'IBM Plex Mono',monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.05em; color:var(--paper-faint); padding:10px 12px; border:1px solid var(--line);}
+  table.data td{padding:10px 12px; border:1px solid var(--line); color:var(--paper-dim); vertical-align:top;}
+  table.data td strong{color:var(--paper);}
+  .tbl-scroll{overflow-x:auto;}
+
+  /* BENCH */
+  .bench-card{border-left:3px solid var(--ochre); padding-left:18px; margin-bottom:26px;}
+  .bench-card h4{font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:4px;}
+  .bench-card .meta{font-family:'IBM Plex Mono',monospace; font-size:.7rem; color:var(--glacier); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;}
+  .bench-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:10px;}
+  .bench-grid div{background:var(--rock-900); border-radius:10px; padding:12px 14px; font-size:.85rem; color:var(--paper-dim);}
+  .bench-grid .h{font-family:'IBM Plex Mono',monospace; font-size:.63rem; text-transform:uppercase; color:var(--paper-faint); letter-spacing:.06em; display:block; margin-bottom:6px;}
+  @media (max-width:720px){ .bench-grid{grid-template-columns:1fr;} }
+
+  /* PERSONA */
+  .persona{background:var(--rock-850); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .persona .num{font-family:'IBM Plex Mono',monospace; color:var(--ochre-dim); font-size:.75rem;}
+  .persona h3{margin-top:6px; font-size:1.2rem;}
+  .persona .role{color:var(--glacier); font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; display:block;}
+  .persona ul{margin:10px 0 0; padding-left:18px; color:var(--paper-dim); font-size:.88rem;}
+  .persona li{margin-bottom:4px;}
+
+  /* PARTS */
+  .part{display:grid; grid-template-columns:70px 1fr; gap:16px; padding:16px 0; border-bottom:1px dashed var(--line);}
+  .part:last-child{border-bottom:none;}
+  .part .rn{font-family:'Fraunces',serif; font-size:1.9rem; color:var(--ochre); line-height:1;}
+  .part h4{margin:0 0 4px; font-size:1.05rem;}
+  .part p{margin:0; color:var(--paper-dim); font-size:.9rem;}
+  .part .verd{font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:var(--puna); margin-top:6px; display:block;}
+  .part .verd.warn{color:var(--gold);}
+
+  /* FODA */
+  .foda-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .foda-cell{border-radius:var(--radius); padding:22px; border:1px solid var(--line);}
+  .foda-cell.f{background:linear-gradient(160deg, rgba(147,162,94,.13), var(--rock-850));}
+  .foda-cell.o{background:linear-gradient(160deg, rgba(111,173,166,.13), var(--rock-850));}
+  .foda-cell.d{background:linear-gradient(160deg, rgba(220,178,90,.13), var(--rock-850));}
+  .foda-cell.a{background:linear-gradient(160deg, rgba(193,90,69,.13), var(--rock-850));}
+  .foda-cell h4{font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.06em; font-size:.78rem; margin-bottom:12px;}
+  .foda-cell.f h4{color:var(--puna);} .foda-cell.o h4{color:var(--glacier);} .foda-cell.d h4{color:var(--gold);} .foda-cell.a h4{color:var(--alert);}
+  .foda-cell ul{margin:0; padding-left:18px; font-size:.88rem; color:var(--paper-dim);}
+  .foda-cell li{margin-bottom:8px;}
+  .foda-cell li b{color:var(--paper);}
+  @media (max-width:720px){ .foda-grid{grid-template-columns:1fr;} }
+
+  /* RISK */
+  .risk-lvl{font-family:'IBM Plex Mono',monospace; font-size:.72rem; padding:3px 10px; border-radius:100px; display:inline-block; white-space:nowrap;}
+  .risk-alto{background:rgba(193,90,69,.2); color:var(--alert);}
+  .risk-medio{background:rgba(220,178,90,.2); color:var(--gold);}
+  .risk-bajo{background:rgba(147,162,94,.2); color:var(--puna);}
+
+  /* TIMELINE */
+  .timeline{position:relative; margin-top:36px; padding-left:28px; border-left:2px solid var(--line);}
+  .tl-item{position:relative; padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-34px; top:2px; width:12px; height:12px; border-radius:50%; background:var(--rock-950); border:2px solid var(--ochre);}
+  .tl-item.opt::before{border-style:dashed; border-color:var(--paper-faint);}
+  .tl-item .phase{font-family:'IBM Plex Mono',monospace; font-size:.7rem; color:var(--ochre); text-transform:uppercase; letter-spacing:.06em;}
+  .tl-item h4{margin:.3em 0; font-size:1.1rem;}
+  .tl-item p{color:var(--paper-dim); font-size:.9rem; margin:0;}
+
+  /* RECS */
+  .rec-group{margin-bottom:28px;}
+  .rec-head{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .rec-dot{width:12px; height:12px; border-radius:50%;}
+  .rec-crit .rec-dot{background:var(--alert);} .rec-alta .rec-dot{background:var(--ochre);}
+  .rec-media .rec-dot{background:var(--gold);} .rec-baja .rec-dot{background:var(--puna);}
+  .rec-head h4{margin:0; font-size:1rem; text-transform:uppercase; letter-spacing:.04em; font-family:'IBM Plex Mono',monospace;}
+  .rec-item{display:grid; grid-template-columns:220px 1fr; gap:18px; padding:14px 0; border-bottom:1px dashed var(--line);}
+  .rec-item:last-child{border-bottom:none;}
+  .rec-item .title{color:var(--paper); font-weight:600; font-size:.95rem;}
+  .rec-item .why{color:var(--paper-dim); font-size:.88rem;}
+  @media (max-width:640px){ .rec-item{grid-template-columns:1fr; gap:4px;} }
+
+  /* VERDICT */
+  .verdict{background:linear-gradient(160deg, rgba(204,129,69,.12), var(--rock-900) 60%); border:1px solid var(--ochre-dim); border-radius:20px; padding:44px 36px;}
+  .verdict .eyebrow{color:var(--gold);}
+  .verdict p.big{font-family:'Fraunces',serif; font-size:1.5rem; line-height:1.45; font-weight:500;}
+  .verdict p.big em{color:var(--ochre); font-style:italic;}
+  footer{padding:40px 24px; text-align:center; color:var(--paper-faint); font-size:.82rem; font-family:'IBM Plex Mono',monospace;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  /* GUIA DE ESCRITURA */
+  .guide-bar{display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--rock-850); border:1px solid var(--line); border-radius:var(--radius); padding:18px 22px; position:sticky; top:58px; z-index:20;}
+  .gb-left{flex:1; min-width:240px;}
+  .gb-title{font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--paper-faint); margin-bottom:6px;}
+  .gb-track{height:8px; background:var(--rock-950); border-radius:100px; overflow:hidden; border:1px solid var(--line);}
+  .gb-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--ochre),var(--gold)); transition:width .3s;}
+  .gb-num{font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:var(--gold); margin-top:6px;}
+  .gb-btns{display:flex; gap:8px; flex-wrap:wrap;}
+  .gb-btns button{font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; background:transparent; color:var(--paper); border:1px solid var(--line); border-radius:100px; padding:8px 14px; cursor:pointer;}
+  .gb-btns button:hover{border-color:var(--ochre); color:var(--ochre);}
+  .gb-btns #gb-next{border-color:var(--gold); color:var(--gold);}
+  .parts-wrap{margin-top:10px;}
+  .ps-title{font-size:1.4rem; margin:34px 0 4px; color:var(--paper);}
+  .ps-title .rn{font-family:'Fraunces',serif; color:var(--ochre); margin-right:.3em;}
+  .ps-desc{color:var(--paper-dim); font-size:.92rem; margin:0 0 14px; max-width:720px;}
+  details.chap{background:var(--rock-850); border:1px solid var(--line); border-radius:var(--radius); margin-bottom:10px; overflow:hidden;}
+  details.chap[open]{border-color:var(--ochre-dim);}
+  details.chap summary{list-style:none; cursor:pointer; padding:16px 20px; display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center;}
+  details.chap summary::-webkit-details-marker{display:none;}
+  details.chap summary:hover{background:var(--rock-800);}
+  .cn{font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ochre); min-width:3.6em;}
+  .ct{font-family:'Fraunces',serif; font-size:1.08rem; color:var(--paper);}
+  .cprog{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--paper-faint);}
+  .cprog.done{color:var(--puna);}
+  .chap-body{padding:6px 22px 22px; border-top:1px solid var(--line);}
+  .chap-body .q{color:var(--paper-dim); font-size:.94rem; margin:14px 0 14px;}
+  .chap-body .q b{color:var(--paper);}
+  .wc{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.66rem; color:var(--glacier); margin-left:8px; text-transform:uppercase; letter-spacing:.04em;}
+  .chap-body .h{font-family:'IBM Plex Mono',monospace; font-size:.63rem; text-transform:uppercase; letter-spacing:.07em; color:var(--paper-faint); display:block; margin:12px 0 6px;}
+  .subs{display:grid; gap:2px;}
+  label.chk{display:flex; gap:10px; align-items:flex-start; padding:5px 0; color:var(--paper-dim); font-size:.92rem; cursor:pointer;}
+  label.chk input{margin-top:.28em; accent-color:var(--gold); width:16px; height:16px; flex:none;}
+  label.chk input:checked + span{color:var(--paper-faint); text-decoration:line-through; text-decoration-color:var(--ochre-dim);}
+  .ch-meta{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+  .ch-meta > div{background:var(--rock-900); border-radius:10px; padding:4px 14px 12px;}
+  .ch-meta ul{margin:0; padding-left:18px; color:var(--paper-dim); font-size:.86rem;}
+  .ch-meta li{margin-bottom:4px;}
+  .ch-meta p{margin:0; color:var(--paper-dim); font-size:.86rem;}
+  .qa{margin-top:12px; background:var(--rock-900); border-radius:10px; padding:4px 14px 10px;}
+  .hl-next{outline:2px solid var(--gold); outline-offset:4px; border-radius:6px;}
+  @media (max-width:720px){ .ch-meta{grid-template-columns:1fr;} details.chap summary{grid-template-columns:1fr auto;} .cn{grid-column:1/-1;} .guide-bar{position:static;} }
+</style>
+</head>
+<body>
+
+<nav id="topnav">
+  <div class="bar">
+    <div class="brand">COMITÉ <span>ANDES</span> · Auditoría 360° · v3 digital</div>
+    <button id="toc-btn" onclick="document.getElementById('toc-panel').classList.toggle('open')">Índice ▾</button>
+  </div>
+  <div id="toc-panel">
+    <div class="grid">
+      <a href="#resumen"><span class="n">00</span>Resumen ejecutivo</a>
+      <a href="#puntuacion"><span class="n">01</span>Puntuación por áreas</a>
+      <a href="#propuesta"><span class="n">02</span>Propuesta de valor</a>
+      <a href="#mercado"><span class="n">03</span>Mercado</a>
+      <a href="#benchmark"><span class="n">04</span>Benchmark</a>
+      <a href="#publico"><span class="n">05</span>Público objetivo</a>
+      <a href="#contenido"><span class="n">06</span>Contenido y estructura</a>
+      <a href="#guia"><span class="n">06A</span>Guía de escritura (índice maestro)</a>
+      <a href="#ciencia"><span class="n">07</span>Calidad científica</a>
+      <a href="#identidad"><span class="n">08</span>Identidad y diseño</a>
+      <a href="#produccion"><span class="n">09</span>Formatos y producción</a>
+      <a href="#pi"><span class="n">10</span>Propiedad intelectual</a>
+      <a href="#negocio"><span class="n">11</span>Modelo de negocio</a>
+      <a href="#marketing"><span class="n">12</span>Marketing y lanzamiento</a>
+      <a href="#monetizacion"><span class="n">13</span>Monetización</a>
+      <a href="#finanzas"><span class="n">14</span>Finanzas e impuestos</a>
+      <a href="#riesgos"><span class="n">15</span>Matriz de riesgos</a>
+      <a href="#foda"><span class="n">16</span>FODA</a>
+      <a href="#roadmap"><span class="n">17</span>Roadmap</a>
+      <a href="#escalabilidad"><span class="n">18</span>Escalabilidad</a>
+      <a href="#acciones"><span class="n">19</span>Acciones priorizadas</a>
+      <a href="#veredicto"><span class="n">20</span>Veredicto final</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Auditoría estratégica 360° · Versión 3 · Estrategia digital primero</div>
+    <h1>Los Andes como <em>obra de referencia,</em> primero en pantalla.</h1>
+    <p class="lead">Evaluación integral del proyecto editorial, rehecha a partir de una decisión de fondo: publicar primero en formato virtual (Amazon), escalar al audiolibro y dejar la edición física como una posibilidad futura, no como el punto de partida.</p>
+    <div class="committee">
+      <span>Editor jefe</span><span>Autor best seller</span><span>Antropólogo andino</span><span>Biólogo</span>
+      <span>Geógrafo</span><span>Historiador</span><span>Estratega de negocio</span><span>Propiedad intelectual</span>
+      <span>Diseño editorial</span><span>Marketing digital</span><span>E-commerce</span><span>Analista financiero</span>
+    </div>
+    <div class="meta-strip">
+      <div class="c"><div class="k">Puntuación global</div><div class="v">6.6 / 10</div></div>
+      <div class="c"><div class="k">Categoría</div><div class="v">Alto potencial</div></div>
+      <div class="c"><div class="k">Etapa actual</div><div class="v">Índice maestro</div></div>
+      <div class="c"><div class="k">Primer ebook · según ritmo</div><div class="v">15–41 meses</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 00 RESUMEN -->
+<section id="resumen">
+  <div class="wrap">
+    <div class="eyebrow">00 · Resumen ejecutivo</div>
+    <h2>La decisión digital resuelve el problema de capital y crea otros tres.</h2>
+    <p class="subtitle">El comité considera que publicar primero como ebook es la decisión correcta para un proyecto independiente: baja la inversión inicial a una fracción, permite corregir y actualizar el libro después de publicado y deja el audiolibro y el físico como extensiones que se pagan con ventas reales. Pero cambia lo que el libro es. Ya no compite como objeto de regalo en una estantería; compite como producto en un buscador. El cuello de botella deja de ser el dinero para imprimir y pasa a ser la visibilidad en Amazon, el peso de las imágenes y los impuestos sobre las regalías.</p>
+
+    <div class="callout" style="margin-bottom:26px;"><b>Qué cambió en la versión 3 (10 de diciembre de 2026):</b> la guía se alineó con las tres notas originales del autor y con el índice maestro del proyecto (<code>00_GESTION/INDICE_MAESTRO.md</code>). El índice pasa de 18 a 23 capítulos: se suman una introducción y los capítulos sobre la altura, la historia natural, los hongos y microorganismos y la red de la vida, y los animales y las plantas tienen ahora capítulo propio. Se corrigieron cinco datos (maíz, Pulgar Vidal, autoría del libro de Springer, Moray y ACX) y los plazos se recalcularon para el ritmo real de dos sesiones por semana. Si esta guía y el índice maestro difieren, manda el índice maestro.</div>
+
+    <div class="pipeline">
+      <div class="step now"><div class="phase">Fase 1 · Ahora</div><h3>Ebook en Amazon</h3><p>Primer producto. Valida contenido, precio y audiencia con inversión baja.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="phase">Fase 2 · Con ventas</div><h3>Audiolibro</h3><p>Mismo contenido adaptado al oído. Abre un público que no lee en pantalla.</p></div>
+      <div class="arrow">→</div>
+      <div class="step later"><div class="phase">Fase 3 · Opcional</div><h3>Edición física</h3><p>Solo si hay demanda comprobada. Puede hacerse por impresión bajo demanda, sin inventario.</p></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card"><span class="tag">Visión</span><h3>La referencia viva de los Andes</h3><p>Un libro que se actualiza, se busca, se escucha y se cita. Una obra de referencia que no queda congelada en una tirada impresa.</p></div>
+      <div class="card"><span class="tag">Misión</span><h3>Traducir ciencia y cultura en relato</h3><p>Seguir el arco que ya definiste, de la geología a la biodiversidad, la cultura y el futuro, con precisión que un especialista respete y una narrativa que un lector general termine.</p></div>
+      <div class="card"><span class="tag">Objetivo</span><h3>Un ebook que valide el proyecto</h3><p>Lanzar el primer volumen digital como prueba de concepto y base de marca. Las siguientes fases se financian con lo que el ebook demuestre.</p></div>
+      <div class="card"><span class="tag">Público objetivo</span><h3>Lectores y oyentes hispanohablantes</h3><p>Lectores de divulgación, estudiantes y docentes, viajeros que se preparan y oyentes de audiolibros. Detalle en la sección 05.</p></div>
+      <div class="card"><span class="tag">Valor diferencial</span><h3>Sistema completo, rigor y mirada propia</h3><p>Ciencia, ecología, cultura viva y futuro en una sola obra, con decisiones editoriales claras: los Apus como relación cultural con el paisaje, la tecnología como heredera y la IA solo al final.</p></div>
+      <div class="card"><span class="tag">Potencial comercial</span><h3>Escalera de formatos</h3><p>Ebook, audiolibro, edición en inglés, edición visual premium y físico. Cada peldaño reutiliza el contenido ya validado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 PUNTUACION -->
+<section id="puntuacion">
+  <div class="wrap-wide">
+    <div class="eyebrow">01 · Puntuación por áreas (0–10)</div>
+    <h2>El quipu de evaluación</h2>
+    <p class="subtitle">Cada cordón es un área; la longitud y el número de nudos codifican el puntaje, como un quipu andino codificaba cantidades. Con el enfoque digital, tres áreas suben de forma clara: producción, viabilidad financiera y escalabilidad. La puntuación global sube de 6.2 a 6.6.</p>
+
+    <div class="quipu-wrap">
+      <svg viewBox="0 0 1120 420" width="100%" style="max-width:1120px; display:block; margin:0 auto;" role="img" aria-label="Gráfico de puntuación tipo quipu: doce áreas evaluadas de 0 a 10">
+        <line x1="20" y1="30" x2="1100" y2="30" stroke="#8A5C36" stroke-width="4" stroke-linecap="round"/>
+        <g font-family="IBM Plex Mono, monospace" text-anchor="middle">
+          <!-- 1 Propuesta de valor 8.5 puna -->
+          <line x1="70" y1="30" x2="70" y2="276" stroke="#93A25E" stroke-width="3"/>
+          <circle cx="70" cy="276" r="7" fill="#93A25E"/><circle cx="70" cy="246" r="6" fill="#93A25E"/><circle cx="70" cy="218" r="5" fill="#93A25E"/>
+          <text x="70" y="307" fill="#EFE7D6" font-size="12">8.5</text>
+          <text x="70" y="325" fill="#AEA790" font-size="10">Propuesta</text><text x="70" y="338" fill="#AEA790" font-size="10">de valor</text>
+          <!-- 2 Rigor científico 6.0 ocre -->
+          <line x1="160" y1="30" x2="160" y2="204" stroke="#CC8145" stroke-width="3"/>
+          <circle cx="160" cy="204" r="7" fill="#CC8145"/><circle cx="160" cy="178" r="5" fill="#CC8145"/>
+          <text x="160" y="235" fill="#EFE7D6" font-size="12">6.0</text>
+          <text x="160" y="253" fill="#AEA790" font-size="10">Rigor</text><text x="160" y="266" fill="#AEA790" font-size="10">científico</text>
+          <!-- 3 Contenido 6.5 ocre -->
+          <line x1="250" y1="30" x2="250" y2="219" stroke="#CC8145" stroke-width="3"/>
+          <circle cx="250" cy="219" r="7" fill="#CC8145"/><circle cx="250" cy="193" r="5" fill="#CC8145"/>
+          <text x="250" y="250" fill="#EFE7D6" font-size="12">6.5</text>
+          <text x="250" y="268" fill="#AEA790" font-size="10">Contenido /</text><text x="250" y="281" fill="#AEA790" font-size="10">estructura</text>
+          <!-- 4 Diseño 5.0 oro -->
+          <line x1="340" y1="30" x2="340" y2="175" stroke="#DCB25A" stroke-width="3"/>
+          <circle cx="340" cy="175" r="7" fill="#DCB25A"/>
+          <text x="340" y="206" fill="#EFE7D6" font-size="12">5.0</text>
+          <text x="340" y="224" fill="#AEA790" font-size="10">Diseño</text><text x="340" y="237" fill="#AEA790" font-size="10">editorial</text>
+          <!-- 5 Identidad 4.5 oro -->
+          <line x1="430" y1="30" x2="430" y2="160" stroke="#DCB25A" stroke-width="3"/>
+          <circle cx="430" cy="160" r="7" fill="#DCB25A"/>
+          <text x="430" y="191" fill="#EFE7D6" font-size="12">4.5</text>
+          <text x="430" y="209" fill="#AEA790" font-size="10">Identidad</text><text x="430" y="222" fill="#AEA790" font-size="10">de marca</text>
+          <!-- 6 Producción digital 8.0 glaciar -->
+          <line x1="520" y1="30" x2="520" y2="262" stroke="#6FADA6" stroke-width="3"/>
+          <circle cx="520" cy="262" r="7" fill="#6FADA6"/><circle cx="520" cy="234" r="6" fill="#6FADA6"/><circle cx="520" cy="208" r="5" fill="#6FADA6"/>
+          <text x="520" y="293" fill="#EFE7D6" font-size="12">8.0</text>
+          <text x="520" y="311" fill="#AEA790" font-size="10">Producción</text><text x="520" y="324" fill="#AEA790" font-size="10">digital</text>
+          <!-- 7 PI 6.0 glaciar -->
+          <line x1="610" y1="30" x2="610" y2="204" stroke="#6FADA6" stroke-width="3"/>
+          <circle cx="610" cy="204" r="7" fill="#6FADA6"/><circle cx="610" cy="178" r="5" fill="#6FADA6"/>
+          <text x="610" y="235" fill="#EFE7D6" font-size="12">6.0</text>
+          <text x="610" y="253" fill="#AEA790" font-size="10">Propiedad</text><text x="610" y="266" fill="#AEA790" font-size="10">intelectual</text>
+          <!-- 8 Modelo de negocio 6.5 puna -->
+          <line x1="700" y1="30" x2="700" y2="219" stroke="#93A25E" stroke-width="3"/>
+          <circle cx="700" cy="219" r="7" fill="#93A25E"/><circle cx="700" cy="193" r="5" fill="#93A25E"/>
+          <text x="700" y="250" fill="#EFE7D6" font-size="12">6.5</text>
+          <text x="700" y="268" fill="#AEA790" font-size="10">Modelo de</text><text x="700" y="281" fill="#AEA790" font-size="10">negocio</text>
+          <!-- 9 Marketing 5.0 oro -->
+          <line x1="790" y1="30" x2="790" y2="175" stroke="#DCB25A" stroke-width="3"/>
+          <circle cx="790" cy="175" r="7" fill="#DCB25A"/>
+          <text x="790" y="206" fill="#EFE7D6" font-size="12">5.0</text>
+          <text x="790" y="224" fill="#AEA790" font-size="10">Marketing</text>
+          <!-- 10 Monetización 7.5 glaciar -->
+          <line x1="880" y1="30" x2="880" y2="247" stroke="#6FADA6" stroke-width="3"/>
+          <circle cx="880" cy="247" r="7" fill="#6FADA6"/><circle cx="880" cy="221" r="5" fill="#6FADA6"/><circle cx="880" cy="199" r="4" fill="#6FADA6"/>
+          <text x="880" y="278" fill="#EFE7D6" font-size="12">7.5</text>
+          <text x="880" y="296" fill="#AEA790" font-size="10">Monetización</text>
+          <!-- 11 Viabilidad financiera 7.5 glaciar -->
+          <line x1="970" y1="30" x2="970" y2="247" stroke="#6FADA6" stroke-width="3"/>
+          <circle cx="970" cy="247" r="7" fill="#6FADA6"/><circle cx="970" cy="221" r="5" fill="#6FADA6"/><circle cx="970" cy="199" r="4" fill="#6FADA6"/>
+          <text x="970" y="278" fill="#EFE7D6" font-size="12">7.5</text>
+          <text x="970" y="296" fill="#AEA790" font-size="10">Viabilidad</text><text x="970" y="309" fill="#AEA790" font-size="10">financiera</text>
+          <!-- 12 Escalabilidad 8.5 puna -->
+          <line x1="1055" y1="30" x2="1055" y2="276" stroke="#93A25E" stroke-width="3"/>
+          <circle cx="1055" cy="276" r="7" fill="#93A25E"/><circle cx="1055" cy="246" r="6" fill="#93A25E"/><circle cx="1055" cy="218" r="5" fill="#93A25E"/>
+          <text x="1055" y="307" fill="#EFE7D6" font-size="12">8.5</text>
+          <text x="1055" y="325" fill="#AEA790" font-size="10">Escalabilidad</text>
+        </g>
+      </svg>
+      <div class="quipu-caption">Longitud del cordón y número de nudos = puntaje. Verde puna = concepto y estrategia · Ocre = ciencia y contenido · Oro = marca, diseño y marketing · Celeste = operación, legal y economía.</div>
+    </div>
+
+    <div class="tbl-scroll">
+    <table class="score-table">
+      <tr><th>Área</th><th>Puntaje</th><th>Justificación</th></tr>
+      <tr><td class="area">Propuesta de valor</td><td class="num"><span class="score-pill s-high">8.5</span></td><td>Concepto claro, con arco narrativo definido y decisiones editoriales propias. Sigue siendo lo más sólido del proyecto.</td></tr>
+      <tr><td class="area">Rigor científico</td><td class="num"><span class="score-pill s-mid">6.0</span></td><td>Depende de armar un panel de revisores y un protocolo de fuentes. El formato digital ayuda: permite corregir y actualizar después de publicar.</td></tr>
+      <tr><td class="area">Contenido y estructura</td><td class="num"><span class="score-pill s-mid">6.5</span><span class="delta">▲ +1.0</span></td><td>Ya existe un índice maestro de 6 partes y 23 capítulos, con prólogo, introducción y epílogo, construido sobre las notas del autor. Falta el manuscrito piloto y el plan de imágenes por capítulo.</td></tr>
+      <tr><td class="area">Diseño editorial</td><td class="num"><span class="score-pill s-mid">5.0</span></td><td>El reto cambió: diseñar para pantallas pequeñas y archivos livianos. Sin sistema visual definido todavía.</td></tr>
+      <tr><td class="area">Identidad de marca</td><td class="num"><span class="score-pill s-low">4.5</span></td><td>Nombre y portada pendientes. En Amazon la portada es una miniatura: es la decisión de mayor apalancamiento que falta.</td></tr>
+      <tr><td class="area">Producción digital</td><td class="num"><span class="score-pill s-high">8.0</span><span class="delta">▲ +1.5</span></td><td>Sin imprenta, sin inventario y con herramientas gratuitas. Lo difícil es el equilibrio entre imágenes y peso del archivo.</td></tr>
+      <tr><td class="area">Propiedad intelectual</td><td class="num"><span class="score-pill s-mid">6.0</span><span class="delta">▲ +0.5</span></td><td>Trámites gratuitos o baratos y bien definidos. Las licencias de imágenes pasan a ser el punto más delicado.</td></tr>
+      <tr><td class="area">Modelo de negocio</td><td class="num"><span class="score-pill s-mid">6.5</span><span class="delta">▲ +0.5</span></td><td>Amazon como ancla es simple y ejecutable. Falta decidir exclusividad (KDP Select) frente a distribución amplia.</td></tr>
+      <tr><td class="area">Marketing</td><td class="num"><span class="score-pill s-mid">5.0</span></td><td>En Amazon no hay estantería: la visibilidad se gana con portada, categorías, reseñas y audiencia propia. Todavía no hay comunidad.</td></tr>
+      <tr><td class="area">Monetización</td><td class="num"><span class="score-pill s-high">7.5</span><span class="delta">▲ +0.5</span></td><td>Ebook, audiolibro, ediciones actualizadas y derivados. Menos margen por unidad que un libro de lujo, más facilidad de escalar.</td></tr>
+      <tr><td class="area">Viabilidad financiera</td><td class="num"><span class="score-pill s-high">7.5</span><span class="delta">▲ +2.0</span></td><td>La inversión inicial baja de decenas de miles de soles a una fracción. Atención a la retención del 30 % en Amazon.com (sección 14).</td></tr>
+      <tr><td class="area">Escalabilidad</td><td class="num"><span class="score-pill s-high">8.5</span><span class="delta">▲ +0.5</span></td><td>Cada formato reutiliza el contenido: audio, inglés, edición visual, físico, plataforma educativa.</td></tr>
+    </table>
+    </div>
+    <div class="overall-band">
+      <div class="big">6.6</div>
+      <div style="color:var(--paper-dim); max-width:640px; font-size:.94rem;">Promedio simple de las 12 áreas. Lectura del comité: <b style="color:var(--paper);">el concepto es fuerte y la barrera económica bajó mucho. Lo que queda pendiente es identidad, diseño y audiencia, y todo eso se puede trabajar sin capital.</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PROPUESTA -->
+<section id="propuesta">
+  <div class="wrap">
+    <div class="eyebrow">02 · Propuesta de valor</div>
+    <h2>Qué hace único al libro, ahora en formato digital</h2>
+    <div class="grid-2">
+      <div class="card"><h3>¿Qué problema resuelve?</h3><p>Quien quiere entender los Andes como sistema tiene que juntar un libro de geología, una guía de aves, un libro de historia y un blog de viajes. Esta obra ofrece una sola narrativa coherente, desde el nacimiento de la cordillera hasta su futuro.</p></div>
+      <div class="card"><h3>¿Por qué alguien lo compraría?</h3><p>Por curiosidad informada y por utilidad: leer en el celular, buscar un término, citar un dato, escuchar un capítulo en el trayecto. En digital se compra por el contenido y la comodidad, no por el objeto.</p></div>
+      <div class="card"><h3>¿Qué lo diferencia?</h3><p>Las decisiones editoriales ya tomadas: los Apus tratados como relación cultural con el paisaje y no como mitos, la tecnología moderna como heredera y la IA solo en el capítulo final, sin atribuir invenciones a los incas. Ese criterio es un diferencial de credibilidad.</p></div>
+      <div class="card"><h3>¿Puede ser obra de referencia?</h3><p>El formato digital juega a favor: puede ser una referencia viva, con ediciones actualizadas y fe de erratas. Lo que lo frena es el prestigio de objeto. Se compensa con revisión científica visible y, más adelante, con una edición física cuando la obra ya tenga reputación.</p></div>
+    </div>
+    <div class="callout"><b>Costo de la decisión digital:</b> un ebook no se exhibe, no se regala con el mismo peso simbólico y no luce las fotografías a gran formato. El proyecto debe ganar por texto, estructura, infografías livianas, actualizaciones y precio, no por lujo material.</div>
+  </div>
+</section>
+
+<!-- 03 MERCADO -->
+<section id="mercado">
+  <div class="wrap">
+    <div class="eyebrow">03 · Investigación de mercado</div>
+    <h2>Un mercado enorme, dominado todavía por el papel, y migrando a lo digital y al audio</h2>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Tamaño global</span><h3>~US$ 131–135 mil millones</h3><p>Mercado editorial global estimado en 2025–2026, con crecimiento moderado (~3 % anual). El comercio en línea ya es más de la mitad de la distribución.</p></div>
+      <div class="card"><span class="tag">Dato incómodo</span><h3>El impreso aún pesa ~77 %</h3><p>Según una estimación de 2025, el libro impreso conservó cerca de tres cuartas partes del mercado. Ir digital primero significa renunciar, por ahora, a la porción más grande, sobre todo en libros ilustrados y de regalo.</p></div>
+      <div class="card"><span class="tag">Tendencia</span><h3>El audiolibro crece más rápido</h3><p>Se proyecta un crecimiento anual de ~8.5 % hasta 2031 para el audiolibro. Valida la segunda fase de tu escalera de formatos.</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card"><h3>Oportunidades poco explotadas</h3><ul class="plain">
+        <li><b>Divulgación andina en español, digital y de calidad:</b> los referentes de gran formato que encontramos son editoriales anglosajonas y físicas.</li>
+        <li><b>Mirada desde dentro:</b> una autoría andina es diferencial de credibilidad cultural.</li>
+        <li><b>Uso educativo:</b> un ebook accesible de precio bajo es fácil de recomendar a estudiantes y docentes.</li>
+      </ul></div>
+      <div class="card"><h3>Lo que falta investigar</h3><ul class="plain">
+        <li>Las cifras de mercado de ebook varían mucho entre fuentes; úsalas solo como orden de magnitud.</li>
+        <li>No hemos medido todavía a los competidores digitales directos en Amazon (ranking de ventas, precio, reseñas, páginas). Es la primera tarea de investigación de la sección 17.</li>
+        <li>Falta validar cuánto del público hispanohablante compra en Amazon.com frente a Amazon.es o Amazon.com.mx, porque afecta los impuestos (sección 14).</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 BENCHMARK -->
+<section id="benchmark">
+  <div class="wrap">
+    <div class="eyebrow">04 · Benchmark internacional</div>
+    <h2>Los referentes de calidad y los verdaderos competidores digitales</h2>
+    <p class="subtitle">Los tres primeros son referentes físicos de calidad, útiles para fijar el estándar de rigor y curaduría. Los competidores reales de un ebook son los del cuarto grupo, que ya viven en formato digital.</p>
+
+    <div class="bench-card">
+      <h4>"Birds of the Tropical Andes" — Owen Deutsch y Michael J. Parr (Princeton University Press, 2025)</h4>
+      <div class="meta">Fotografía científica · Gran formato · Editorial universitaria</div>
+      <div class="bench-grid">
+        <div><span class="h">Fortaleza</span>Credibilidad institucional, ensayos de conservacionistas de la región, más de 200 especies fotografiadas.</div>
+        <div><span class="h">Debilidad</span>Una sola disciplina (aves) y dependencia del gran formato impreso.</div>
+        <div><span class="h">Qué adoptar en digital</span>El estándar de voces expertas y el enfoque de conservación. No intentar competir en fotografía a gran formato.</div>
+      </div>
+    </div>
+
+    <div class="bench-card">
+      <h4>"The Andes: A Geographical Portrait" — Axel Borsdorf y Christoph Stadel (Springer, 2015)</h4>
+      <div class="meta">Atlas académico · ~400 fotografías · Multidisciplinario</div>
+      <div class="bench-grid">
+        <div><span class="h">Fortaleza</span>Único referente que intenta cubrir la cordillera como sistema completo.</div>
+        <div><span class="h">Debilidad</span>Formato y precio académicos; poco accesible para el lector general.</div>
+        <div><span class="h">Qué adoptar en digital</span>La ambición de cobertura, con lenguaje de divulgación y precio de ebook.</div>
+      </div>
+    </div>
+
+    <div class="bench-card">
+      <h4>"Mountain: Portraits of High Places" — ed. Sandy Hill (Rizzoli)</h4>
+      <div class="meta">Antología fotográfica global · Coffee table</div>
+      <div class="bench-grid">
+        <div><span class="h">Fortaleza</span>Estándar de curaduría visual del segmento premium de montaña.</div>
+        <div><span class="h">Debilidad</span>Global y superficial respecto a los Andes; todo su valor está en el objeto físico.</div>
+        <div><span class="h">Qué adoptar en digital</span>La curaduría: pocas imágenes, muy bien elegidas, en lugar de muchas imágenes pesadas.</div>
+      </div>
+    </div>
+
+    <div class="bench-card">
+      <h4>Competidores digitales directos: narrativa y divulgación andina (Jacobs, MacQuarrie, Read y similares)</h4>
+      <div class="meta">Narrativa de viaje, historia y crónica · Ya disponibles como ebook</div>
+      <div class="bench-grid">
+        <div><span class="h">Fortaleza</span>Demuestran demanda sostenida de relato andino y tienen reseñas acumuladas durante años.</div>
+        <div><span class="h">Debilidad</span>Mayormente anglosajones y textuales; poco rigor científico integrado y casi sin infografía.</div>
+        <div><span class="h">Oportunidad</span>Ser el libro en español que une relato, ciencia y cultura viva, con mapas e infografías bien resueltos.</div>
+      </div>
+    </div>
+    <div class="callout"><b>Tarea pendiente:</b> hacer el benchmark digital real. Buscar en Amazon las categorías relacionadas (Andes, Perú, historia latinoamericana, geología, naturaleza) y anotar para cada competidor el precio, el número de reseñas, la extensión, la fecha y el ranking de ventas. Eso fija un precio y un volumen esperados con datos.</div>
+  </div>
+</section>
+
+<!-- 05 PUBLICO -->
+<section id="publico">
+  <div class="wrap-wide">
+    <div class="eyebrow">05 · Público objetivo</div>
+    <h2>Cuatro perfiles de lector y oyente</h2>
+    <p class="subtitle">Con el enfoque digital, el comprador cambia. Pasa del regalo de lujo a la lectura y la escucha por interés y utilidad. El canal institucional se pospone a fases posteriores.</p>
+    <div class="grid-2">
+      <div class="persona"><span class="num">01</span><h3>Lector de divulgación hispanohablante</h3><span class="role">Latinoamérica y España · 20–55 años · lector habitual</span>
+        <ul><li>Lee ciencia, historia y cultura, y usa Kindle o la app en el celular.</li><li>Compra por reseñas, portada y muestra gratuita.</li><li>Sensible al precio: compara con libros de divulgación de US$ 5–12.</li><li>Canal: Amazon, redes sociales, newsletter, recomendaciones.</li></ul></div>
+      <div class="persona"><span class="num">02</span><h3>Estudiante y docente</h3><span class="role">Secundaria superior, universidad · Perú y región andina</span>
+        <ul><li>Necesita material citable, claro y barato.</li><li>Recomendar un ebook es fácil: no hay costo de envío ni de impresión.</li><li>Valora la revisión científica y la bibliografía.</li><li>Canal: docentes, grupos de estudio, redes, versión educativa futura.</li></ul></div>
+      <div class="persona"><span class="num">03</span><h3>Viajero informado</h3><span class="role">Viaja o planea viajar a los Andes · 25–60 años</span>
+        <ul><li>Quiere entender lo que ve: geología, ecosistemas, cultura viva.</li><li>Lee en el celular antes y durante el viaje.</li><li>Valora capítulos autónomos y bien señalizados.</li><li>Canal: Amazon, blogs y comunidades de viaje, YouTube.</li></ul></div>
+      <div class="persona"><span class="num">04</span><h3>Oyente de audiolibros y podcasts</h3><span class="role">Escucha en trayectos, trabajo y ejercicio</span>
+        <ul><li>Consume contenido largo sin pantalla.</li><li>No ve imágenes: el texto debe sostenerse solo.</li><li>Gran público para la fase 2 y para la serialización por capítulos.</li><li>Canal: Audible, Spotify, Apple Books, bibliotecas digitales.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CONTENIDO -->
+<section id="contenido">
+  <div class="wrap">
+    <div class="eyebrow">06 · Contenido y estructura</div>
+    <h2>Evaluación de tu índice: 6 partes, 23 capítulos, prólogo, introducción y epílogo</h2>
+    <p class="subtitle">El comité evaluó la arquitectura del libro a nivel de partes y de decisiones editoriales. Desde la versión 3 el detalle de capítulos ya no es una sugerencia aparte: el Anexo 06A reproduce el índice maestro del proyecto, armado con tus tres notas originales, tus seis partes y el índice provisional.</p>
+    <div class="card">
+      <div class="part"><div class="rn">I</div><div><h4>Nacimiento de los Andes</h4><p>Geología, territorio, altura y pisos ecológicos (capítulos 1 a 5). Buena apertura de escala grande; los capítulos 4 y 5 salen de tu Nota 1 y dejan listo el escenario para la vida.</p><span class="verd warn">Ajuste: abrir con una escena o una pregunta humana antes de la tectónica, porque la muestra gratuita decide la compra.</span></div></div>
+      <div class="part"><div class="rn">II</div><div><h4>Vida entre las nubes</h4><p>Historia natural, los reinos (animales, plantas, hongos y microorganismos), los ecosistemas y la red de la vida (capítulos 6 a 11). Es la parte más visual y la que ya tiene notas tuyas: su entrada es tu Nota 2 y el capítulo 7 abre con tu Nota 3.</p><span class="verd warn">Ajuste: aquí se concentrarán las imágenes y el peso del archivo; planificar cuántas y de dónde salen.</span></div></div>
+      <div class="part"><div class="rn">III</div><div><h4>Montaña hecha cultura</h4><p>Tratar a los Apus como relación cultural con el paisaje, y no como mitos, es una decisión editorial acertada y respetuosa.</p><span class="verd">Fortaleza clara</span></div></div>
+      <div class="part"><div class="rn">IV</div><div><h4>Universo andino</h4><p>Cosmovisión y conocimiento. Exige citar cronistas y estudios etnográficos con cuidado.</p><span class="verd warn">Ajuste: separar siempre lo documentado de lo interpretado.</span></div></div>
+      <div class="part"><div class="rn">V</div><div><h4>Secretos de una civilización</h4><p>El tema es potente, pero el título suena a divulgación sensacionalista y atrae el terreno de la pseudohistoria.</p><span class="verd warn">Ajuste: título más sobrio o subtítulo, y marcar en el texto qué se sabe, qué se debate y qué es especulación.</span></div></div>
+      <div class="part"><div class="rn">VI</div><div><h4>Futuro de los Andes</h4><p>Cambio climático, agua y, en el capítulo final (el 23), la IA. Que la tecnología aparezca como heredera y no como protagonista, y que no se atribuya la IA a los incas, protege la credibilidad.</p><span class="verd">Fortaleza. Es el capítulo que más envejece: aprovechar que el ebook se puede actualizar.</span></div></div>
+      <div class="part"><div class="rn">✦</div><div><h4>Epílogo: "El futuro nace en las montañas"</h4><p>Cierre con fuerza emocional y muy adecuado para el audiolibro.</p><span class="verd">Fortaleza</span></div></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px;">
+      <div class="card"><h3>Consecuencias del formato digital</h3><ul class="plain">
+        <li><b>Capítulos autónomos:</b> 23 unidades que se pueden leer, escuchar y promocionar por separado.</li>
+        <li><b>Escribir pensando en el oído:</b> describir en el texto lo que una infografía muestra, para que el audiolibro funcione sin imágenes.</li>
+        <li><b>Muestra gratuita:</b> Amazon ofrece una parte inicial del libro (típicamente alrededor del 10 %); las primeras páginas deben vender todo el libro.</li>
+        <li><b>Navegación:</b> índice interactivo, enlaces internos y glosario en el propio ebook.</li>
+      </ul></div>
+      <div class="card"><h3>Equilibrio texto e imagen</h3><p>En digital, las imágenes pesan dinero (sección 09). Recomendación: núcleo textual fuerte, entre 1 y 3 imágenes o infografías por capítulo, bien elegidas, y mapas diseñados para leerse en una pantalla de celular. Las galerías extensas pertenecen a una futura edición visual premium.</p></div>
+    </div>
+    <p style="color:var(--paper-dim); font-size:.9rem; margin-top:20px;"><b style="color:var(--paper);">Contenido adicional recomendado:</b> un glosario, una línea de tiempo y una bibliografía comentada al final. Aportan rigor y valor de consulta sin aumentar el peso del archivo.</p>
+  </div>
+</section>
+
+<!-- 06A GUIA DE ESCRITURA -->
+<section id="guia">
+<div class="wrap-wide">
+<div class="eyebrow">06A · Anexo · Guía de escritura</div>
+<h2>Índice maestro: qué escribir en cada momento</h2>
+<p class="subtitle">Índice maestro v2, aprobado por el autor el 17 de diciembre de 2026: 6 partes, 23 capítulos, prólogo, introducción y epílogo, con temas, subtemas, datos a verificar, imágenes, tipo de revisor y una nota para el audiolibro. Es el mismo contenido de <code>00_GESTION/INDICE_MAESTRO.md</code>: si cambias algo, cámbialo allí primero. Los títulos de capítulo son propuestas; si ya tienes los tuyos, reemplázalos y conserva la estructura de cada ficha. Las partes y las decisiones editoriales (Apus, IA solo en el capítulo final) se mantienen.</p>
+<div class="guide-bar">
+<div class="gb-left"><div class="gb-title">Tu avance</div><div class="gb-track"><div class="gb-fill" id="gb-fill"></div></div><div class="gb-num" id="gb-num">0 de 0 tareas</div></div>
+<div class="gb-btns">
+<button type="button" id="gb-next">Ir a lo siguiente por escribir</button>
+<button type="button" id="gb-open">Expandir todo</button>
+<button type="button" id="gb-close">Contraer todo</button>
+<button type="button" id="gb-reset">Reiniciar</button>
+</div></div>
+<p class="note" style="margin-top:8px;">Las casillas se guardan en este navegador. Si abres el archivo en otro dispositivo o navegador, el avance empieza de cero.</p>
+<div class="grid-3" style="margin:22px 0;">
+<div class="card"><h3>Ritmo por capítulo: unas 5 semanas</h3><ul class="plain"><li><b>Primer martes:</b> revisar la investigación y fijar el esquema</li><li><b>Jueves:</b> borrador, 400–600 palabras por sesión</li><li><b>Martes siguientes:</b> fuentes y datos del tramo que toca</li><li><b>Último martes:</b> plan de imágenes y licencias</li><li><b>Último jueves:</b> pulir y leer en voz alta</li><li><b>Cierre:</b> envío a revisión</li></ul></div>
+<div class="card"><h3>Extensión total</h3><p>23 capítulos de 2.000–3.000 palabras, más prólogo, introducción, seis entradas de parte y epílogo, dan unas 50.000–76.000 palabras. Eso equivale a unas 5.5–8.5 horas de audiolibro. Al ritmo aprobado de dos sesiones por semana (unas 500 palabras semanales) son 2–3 años de borrador; con las dos sesiones dedicadas a escribir, 12–18 meses (sección 17).</p></div>
+<div class="card"><h3>Regla de cada capítulo</h3><p>Abrir con una escena o una pregunta, desarrollar con datos verificados, cerrar con una idea que conecte con el capítulo siguiente. Cada capítulo debe poder leerse por separado.</p></div>
+</div>
+<div class="parts-wrap">
+<h3 class="ps-title">Apertura</h3><p class="ps-desc">Lo que el lector ve en la muestra gratuita de Amazon. Objetivo: que quiera seguir leyendo.</p>
+<details class="chap" data-chap="pro">
+<summary><span class="cn">Prólogo</span><span class="ct">Una escena antes del mapa</span><span class="cprog" data-prog="pro"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Por qué mirar los Andes como un sistema vivo y no como un fondo de postal? <span class="wc">Extensión sugerida: 800–1.200 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (prólogo). <b>Conecta con:</b> El epílogo vuelve a esta misma escena.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="pro-s0"><span>Escena inicial humana y concreta (un amanecer en la puna, un paso de montaña a más de 4.000 m, una familia en camino)</span></label><label class="chk"><input type="checkbox" data-id="pro-s1"><span>La pregunta que recorre todo el libro</span></label><label class="chk"><input type="checkbox" data-id="pro-s2"><span>Nota de enfoque: respeto a los saberes andinos, fuentes y límites de lo que se sabe</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Un dato sorprendente y verificable que sirva de gancho (elegirlo al final de la escritura)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Sin imágenes o una sola, muy buena (el prólogo va dentro de la muestra gratuita de Amazon)</li></ul></div><div><span class="h">Revisión</span><p>Editor/lector externo (no especialista)</p></div><div><span class="h">Nota para el audio</span><p>Escribir en voz alta: es el primer minuto del audiolibro.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="pro-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="pro-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="pro-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="pro-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="int">
+<summary><span class="cn">Introducción</span><span class="ct">Los Andes, un sistema de conexiones</span><span class="cprog" data-prog="int"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué une a un glaciar, un colibrí, un andén y una ciudad? <span class="wc">Extensión sugerida: 800–1.200 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Tu Nota 1, párrafos de apertura; índice provisional («Introducción: los Andes como sistema de conexiones»). <b>Conecta con:</b> Anuncia los capítulos 4 y 5, que desarrollan la altura y los pisos ecológicos de tu Nota 1.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="int-s0"><span>La tesis del libro: la diversidad biológica, cultural y social no está aislada; es una red de conexiones (apertura de tu Nota 1)</span></label><label class="chk"><input type="checkbox" data-id="int-s1"><span>Las características naturales que moldean la región —altura, pisos ecológicos, clima, latitud y agua— y por qué ninguna funciona por separado</span></label><label class="chk"><input type="checkbox" data-id="int-s2"><span>El recorrido: de la roca a la vida, de la vida a la cultura y de la cultura al futuro (las seis partes)</span></label><label class="chk"><input type="checkbox" data-id="int-s3"><span>Cómo leer el libro: capítulos que se pueden leer por separado, glosario y línea de tiempo</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Ninguna cifra nueva: todo dato citado aquí debe salir de su capítulo, ya verificado</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Mapa general de la cordillera (el mismo del capítulo 1) o ninguna: la introducción entra en la muestra gratuita</li></ul></div><div><span class="h">Revisión</span><p>Editor/lector externo</p></div><div><span class="h">Nota para el audio</span><p>Frases cortas y una sola idea por párrafo: aquí el oyente decide si sigue.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="int-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="int-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="int-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="int-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title"><span class="rn">I</span> Nacimiento de los Andes</h3><p class="ps-desc">Geología, territorio, altura y pisos ecológicos. Objetivo: que el lector sienta la escala del tiempo y del espacio, y conozca el escenario —la altura y sus niveles— antes de que entre la vida. Entrada de la parte (300–500 palabras, en tu voz): por qué un libro sobre la vida y la cultura empieza por la roca.</p>
+<details class="chap" data-chap="c1">
+<summary><span class="cn">Cap. 1</span><span class="ct">Una cordillera de siete mil kilómetros</span><span class="cprog" data-prog="c1"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué son exactamente los Andes y por qué importan al mundo? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 1); índice provisional («El territorio andino»).</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c1-s0"><span>Dónde empiezan y terminan: de Venezuela y Colombia hasta Tierra del Fuego</span></label><label class="chk"><input type="checkbox" data-id="c1-s1"><span>Los siete países andinos y cómo se reparten la cordillera</span></label><label class="chk"><input type="checkbox" data-id="c1-s2"><span>Tres grandes tramos: Andes del norte (tropicales), centrales y del sur (australes)</span></label><label class="chk"><input type="checkbox" data-id="c1-s3"><span>Cordilleras paralelas, altiplano y valles interandinos</span></label><label class="chk"><input type="checkbox" data-id="c1-s4"><span>Por qué importan: agua, clima, biodiversidad, minerales y culturas</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Longitud total de la cordillera (suele citarse ~7.000 km; las fuentes varían: citar una)</li><li>Altura del Aconcagua (6.961 m; confirmar la medición oficial vigente) y otros picos clave</li><li>Población que vive en los Andes</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Mapa general con los tres tramos (infografía propia, legible en celular)</li><li>Perfil topográfico oeste–este</li></ul></div><div><span class="h">Revisión</span><p>Geógrafo</p></div><div><span class="h">Nota para el audio</span><p>Narrar un recorrido imaginario de norte a sur, sin depender del mapa.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c1-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c1-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c1-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c1-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c2">
+<summary><span class="cn">Cap. 2</span><span class="ct">Cuando las placas chocan</span><span class="cprog" data-prog="c2"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo se levanta una cordillera? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 2). <b>Conecta con:</b> El levantamiento reaparece en el capítulo 6 como motor de nuevas especies.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c2-s0"><span>Placa de Nazca y placa Sudamericana: qué es la subducción</span></label><label class="chk"><input type="checkbox" data-id="c2-s1"><span>Orogenia: el levantamiento de los Andes y la escala de tiempo geológico</span></label><label class="chk"><input type="checkbox" data-id="c2-s2"><span>Terremotos y fosa oceánica frente a la costa</span></label><label class="chk"><input type="checkbox" data-id="c2-s3"><span>Cómo se formó el altiplano</span></label><label class="chk"><input type="checkbox" data-id="c2-s4"><span>Una analogía cotidiana para entender velocidades de millones de años</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Velocidad de convergencia de placas (cm por año)</li><li>Periodo principal del levantamiento (Cenozoico; verificar rangos)</li><li>Terremoto de Valdivia (1960), el mayor registrado con instrumentos (verificar la magnitud que se cite)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Corte esquemático de la subducción</li><li>Línea de tiempo geológica simple</li></ul></div><div><span class="h">Revisión</span><p>Geólogo</p></div><div><span class="h">Nota para el audio</span><p>Cuidar las cifras: en audio, pocas y redondeadas.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c2-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c2-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c2-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c2-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c3">
+<summary><span class="cn">Cap. 3</span><span class="ct">Fuego, hielo y agua</span><span class="cprog" data-prog="c3"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué esculpe el paisaje andino y qué riqueza esconde? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 3); índice provisional («Clima, relieve, agua y suelos»). <b>Conecta con:</b> Los glaciares vuelven en el capítulo 21; los minerales, en el 22.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c3-s0"><span>Volcanes y el Cinturón de Fuego: riesgos y fertilidad</span></label><label class="chk"><input type="checkbox" data-id="c3-s1"><span>Glaciares tropicales: qué son y por qué importan</span></label><label class="chk"><input type="checkbox" data-id="c3-s2"><span>Lagos y salares: el Titicaca y el Salar de Uyuni</span></label><label class="chk"><input type="checkbox" data-id="c3-s3"><span>Donde nacen los grandes ríos, incluido el Amazonas</span></label><label class="chk"><input type="checkbox" data-id="c3-s4"><span>Riqueza mineral: cobre, plata, litio y su origen geológico</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Altitud del Titicaca (~3.810 m)</li><li>Porcentaje de glaciares tropicales del mundo ubicados en los Andes (verificar)</li><li>Reservas de litio y cobre por país (datos recientes, con año)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Mapa de volcanes y glaciares</li><li>Fotografía de un salar (licencia clara)</li></ul></div><div><span class="h">Revisión</span><p>Geólogo / glaciólogo</p></div><div><span class="h">Nota para el audio</span><p>Usar imágenes sensoriales (sonido del hielo, color del salar).</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c3-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c3-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c3-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c3-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c4">
+<summary><span class="cn">Cap. 4</span><span class="ct">La altura: vivir con menos aire</span><span class="cprog" data-prog="c4"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué cambia cuando se sube, y por qué la altura sienta las bases de todo lo demás? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Tu Nota 1, punto 1 («La altura») y tu pendiente «[Investigar algo más a fondo sobre la altura]»; índice provisional («La altura y sus implicaciones naturales», «Gradientes ambientales»). No existía en la guía v2. <b>Conecta con:</b> Las adaptaciones de animales y plantas van en los capítulos 7 y 8; las del cuerpo humano, en el 12.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c4-s0"><span>Qué es la altura para un cuerpo vivo: menos presión, menos oxígeno disponible</span></label><label class="chk"><input type="checkbox" data-id="c4-s1"><span>Frío y contraste: cómo baja la temperatura al subir y por qué el día y la noche parecen dos estaciones</span></label><label class="chk"><input type="checkbox" data-id="c4-s2"><span>Sol sin filtro: radiación ultravioleta y aire seco</span></label><label class="chk"><input type="checkbox" data-id="c4-s3"><span>La cordillera como muro: vertiente húmeda y vertiente seca, corriente de Humboldt y El Niño</span></label><label class="chk"><input type="checkbox" data-id="c4-s4"><span>Gradientes ambientales: altitud, latitud y humedad, los tres ejes del mosaico andino</span></label><label class="chk"><input type="checkbox" data-id="c4-s5"><span>Relieve, agua y suelos: por qué en pocos kilómetros cambia todo</span></label><label class="chk"><input type="checkbox" data-id="c4-s6"><span>Puente al capítulo 5: la altura no es un obstáculo, es el molde de la vida andina</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Presión y oxígeno disponible a 3.000, 4.000 y 5.000 m frente al nivel del mar</li><li>Descenso medio de temperatura por cada 1.000 m (varía con la humedad; citar la fuente)</li><li>Aumento de la radiación ultravioleta con la altitud</li><li>Asentamientos humanos permanentes más altos de los Andes (verificar altitud y fuente)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Infografía «qué cambia al subir» (oxígeno, temperatura y radiación en una sola columna)</li><li>Corte oeste–este con vertiente seca y vertiente húmeda</li></ul></div><div><span class="h">Revisión</span><p>Climatólogo / geógrafo físico (y fisiólogo de altura para el primer tema)</p></div><div><span class="h">Nota para el audio</span><p>Contarlo desde el cuerpo: la respiración, el frío de la sombra, el sol que quema.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c4-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c4-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c4-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c4-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c5">
+<summary><span class="cn">Cap. 5</span><span class="ct">Pisos ecológicos: la montaña por niveles</span><span class="cprog" data-prog="c5"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo cambia la vida cuando se sube una montaña? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Tu Nota 1, punto 2 («Pisos ecológicos») y tu pendiente «[hacer una transición suave y estilizada hacia datos científicos sobre pisos ecológicos]»; guía v2 (cap. 4), corregida. <b>Conecta con:</b> Cierra la Parte I: el escenario queda listo para la vida. El uso humano de varios pisos a la vez (el control vertical de Murra) va en el capítulo 18.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c5-s0"><span>Más que metros sobre el nivel del mar: del pico nevado al bosque nuboso (la imagen de tu Nota 1)</span></label><label class="chk"><input type="checkbox" data-id="c5-s1"><span>La idea de zonación vertical y su historia (Humboldt y el Chimborazo)</span></label><label class="chk"><input type="checkbox" data-id="c5-s2"><span>Las ocho regiones naturales de Pulgar Vidal, pensadas para el Perú: chala, yunga, quechua, suni, puna, janca, rupa rupa y omagua</span></label><label class="chk"><input type="checkbox" data-id="c5-s3"><span>Un marco para toda la cordillera: páramo, puna húmeda y seca, bosques montanos y yungas, valles secos interandinos y bosques andino-patagónicos</span></label><label class="chk"><input type="checkbox" data-id="c5-s4"><span>Cómo se relacionan las clasificaciones sin confundir al lector (la «yunga» de Pulgar Vidal no es lo mismo que «las Yungas» como ecorregión)</span></label><label class="chk"><input type="checkbox" data-id="c5-s5"><span>El efecto de la latitud: Andes tropicales frente a Andes australes</span></label><label class="chk"><input type="checkbox" data-id="c5-s6"><span>Límites que no son líneas: transiciones y ecotonos</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Rangos de altitud de cada región (varían según el autor; citar la edición de Pulgar Vidal que se use)</li><li>Altitud de la línea de nieve y del límite del bosque según la latitud</li><li>Otras clasificaciones que se mencionen (Troll, Holdridge, ecorregiones): autor, año y alcance</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Infografía vertical de los pisos (una de las piezas visuales más importantes del libro)</li><li>Tabla de equivalencias entre clasificaciones</li></ul></div><div><span class="h">Revisión</span><p>Ecólogo / biogeógrafo</p></div><div><span class="h">Nota para el audio</span><p>Narrar como un ascenso: paso a paso, de abajo hacia arriba.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c5-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c5-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c5-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c5-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title"><span class="rn">II</span> Vida entre las nubes</h3><p class="ps-desc">Biodiversidad y ecosistemas, reino por reino. Objetivo: que se vea cómo la vida se adaptó a ese escenario y cómo cada forma de vida depende de las demás. Entrada de la parte: ya existe. Es tu Nota 2, «La vida en los Andes — Introducción», con su trato directo al lector.</p>
+<details class="chap" data-chap="c6">
+<summary><span class="cn">Cap. 6</span><span class="ct">Historia natural: cómo llegó la vida a la altura</span><span class="cprog" data-prog="c6"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿De dónde vienen las especies andinas y cómo las moldeó la montaña? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Índice provisional («Historia natural y evolución»); tu Nota 2 («gracias a la evolución han logrado adaptarse»). No existía en la guía v2. <b>Conecta con:</b> Hace de puente entre tu introducción (Nota 2) y el reino animal (Nota 3): resuelve tu pendiente «[TRANSICION DE TEMAS ENTRE INTRO Y EL REINO ANIMAL]». Se apoya en el levantamiento del capítulo 2.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c6-s0"><span>Una cordillera joven que fabrica especies: levantamiento, aislamiento y especiación</span></label><label class="chk"><input type="checkbox" data-id="c6-s1"><span>El Gran Intercambio Biótico Americano: quién llegó del norte y quién ya estaba (camélidos, osos, felinos)</span></label><label class="chk"><input type="checkbox" data-id="c6-s2"><span>Islas en el cielo: páramos y cumbres como archipiélagos, y el porqué del endemismo</span></label><label class="chk"><input type="checkbox" data-id="c6-s3"><span>Qué es adaptarse: selección natural explicada con ejemplos andinos</span></label><label class="chk"><input type="checkbox" data-id="c6-s4"><span>Los Andes tropicales como uno de los lugares con más biodiversidad del planeta</span></label><label class="chk"><input type="checkbox" data-id="c6-s5"><span>Los que ya no están: la megafauna del Pleistoceno</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Fechas del cierre del istmo de Panamá y del intercambio biótico (hay debate: presentar el rango y las fuentes)</li><li>Cifras de especies y endemismo de los Andes tropicales (fuente y año)</li><li>Origen norteamericano de los camélidos (fuente paleontológica)</li><li>Ejemplos de diversificación rápida en plantas andinas (verificar el estudio que se cite)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Línea de tiempo: levantamiento de la cordillera y llegada de linajes</li><li>Mapa simple del intercambio entre las Américas</li></ul></div><div><span class="h">Revisión</span><p>Biólogo evolutivo / paleontólogo</p></div><div><span class="h">Nota para el audio</span><p>Contarlo como una historia de migraciones, con pocos nombres científicos.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c6-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c6-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c6-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c6-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c7">
+<summary><span class="cn">Cap. 7</span><span class="ct">El reino de los animales</span><span class="cprog" data-prog="c7"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué animales viven aquí y cómo sobreviven a estas alturas? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Tu Nota 3 («El reino de los animales»); índice provisional («Reino animal»); guía v2 (cap. 5, parte de animales). <b>Conecta con:</b> Las amenazas y extinciones de estas especies se desarrollan en el capítulo 11.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c7-s0"><span>Apertura de tu Nota 3: los animales le dan movimiento y dinamismo a la cordillera</span></label><label class="chk"><input type="checkbox" data-id="c7-s1"><span>Camélidos: vicuña, guanaco, llama y alpaca</span></label><label class="chk"><input type="checkbox" data-id="c7-s2"><span>Otros mamíferos: oso de anteojos, puma, gato andino, taruca y vizcacha</span></label><label class="chk"><input type="checkbox" data-id="c7-s3"><span>Aves: cóndor, colibríes y flamencos altoandinos</span></label><label class="chk"><input type="checkbox" data-id="c7-s4"><span>Anfibios, reptiles y peces: la rana gigante del Titicaca y los peces del altiplano</span></label><label class="chk"><input type="checkbox" data-id="c7-s5"><span>Invertebrados: los menos vistos y los más numerosos</span></label><label class="chk"><input type="checkbox" data-id="c7-s6"><span>Adaptaciones a la falta de oxígeno, el frío y la radiación</span></label><label class="chk"><input type="checkbox" data-id="c7-s7"><span>El lugar de cada uno en la cadena trófica</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Los Andes tropicales albergan más de 1.700 especies de aves, cerca de un tercio endémicas (cifra citada por conservacionistas; verificar)</li><li>Estado de conservación de las especies emblemáticas (UICN, con año de evaluación)</li><li>Adaptaciones fisiológicas documentadas (sangre de los camélidos, letargo nocturno de los colibríes): citar estudios</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>3–4 especies emblemáticas (propias o con licencia)</li><li>Tabla ilustrada de adaptaciones</li></ul></div><div><span class="h">Revisión</span><p>Zoólogo</p></div><div><span class="h">Nota para el audio</span><p>Un animal por escena, con una característica memorable cada uno.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c7-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c7-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c7-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c7-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c8">
+<summary><span class="cn">Cap. 8</span><span class="ct">El reino vegetal</span><span class="cprog" data-prog="c8"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo logra una planta vivir donde hiela casi todas las noches? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Tu Nota 2 (plantas); índice provisional («Reino vegetal»); guía v2 (cap. 5, parte de plantas). Ahora con capítulo propio. <b>Conecta con:</b> Los cultivos domesticados a partir de estas plantas van en el capítulo 18.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c8-s0"><span>Formas para resistir: rosetas gigantes, cojines, pajonales y plantas enanas</span></label><label class="chk"><input type="checkbox" data-id="c8-s1"><span>Emblemas de la altura: puya de Raimondi, frailejones, yareta e ichu</span></label><label class="chk"><input type="checkbox" data-id="c8-s2"><span>Los bosques más altos: queñuales (Polylepis)</span></label><label class="chk"><input type="checkbox" data-id="c8-s3"><span>Bosques de montaña: orquídeas, bromelias, helechos arborescentes y epífitas</span></label><label class="chk"><input type="checkbox" data-id="c8-s4"><span>Parientes silvestres de los cultivos: papas, quinuas y tomates</span></label><label class="chk"><input type="checkbox" data-id="c8-s5"><span>Plantas útiles y medicinales: quina, coca y maca, con contexto y sin promesas</span></label><label class="chk"><input type="checkbox" data-id="c8-s6"><span>Adaptaciones al frío, la sequía y la radiación</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Altitud máxima de los bosques de Polylepis (fuente)</li><li>Ciclo de vida y floración de la puya de Raimondi</li><li>Ritmo de crecimiento y edad de la yareta</li><li>Número de especies de plantas y endemismo en los Andes tropicales (fuente y año)</li><li>Historia de la quina y la quinina (fuentes históricas)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>3–4 plantas emblemáticas (propias o con licencia)</li><li>Esquema de formas de crecimiento</li></ul></div><div><span class="h">Revisión</span><p>Botánico</p></div><div><span class="h">Nota para el audio</span><p>Describir formas, texturas y olores: el oyente no ve la planta.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c8-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c8-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c8-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c8-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c9">
+<summary><span class="cn">Cap. 9</span><span class="ct">Hongos y microorganismos: la vida que no se ve</span><span class="cprog" data-prog="c9"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué sostiene a la montaña sin que lo veamos? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Tu Nota 2 («hongos y organismos microscópicos»); índice provisional («Hongos y microorganismos»). Faltaba por completo en la guía v2. <b>Conecta con:</b> Es el capítulo con menos bibliografía de divulgación: conviene investigarlo con más anticipación.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c9-s0"><span>Qué es un hongo y por qué no es una planta</span></label><label class="chk"><input type="checkbox" data-id="c9-s1"><span>Micorrizas: la red bajo el suelo que alimenta bosques y pajonales</span></label><label class="chk"><input type="checkbox" data-id="c9-s2"><span>Líquenes: los primeros en colonizar la roca y el terreno que deja el hielo</span></label><label class="chk"><input type="checkbox" data-id="c9-s3"><span>Descomponedores: el reciclaje lento del frío</span></label><label class="chk"><input type="checkbox" data-id="c9-s4"><span>Vida en los extremos: microorganismos de salares, lagunas altoandinas, aguas termales y glaciares</span></label><label class="chk"><input type="checkbox" data-id="c9-s5"><span>Suelos vivos: bacterias que fijan nitrógeno y sostienen la fertilidad</span></label><label class="chk"><input type="checkbox" data-id="c9-s6"><span>Hongos y microbios en la mesa: fermentaciones tradicionales y hongos comestibles</span></label><label class="chk"><input type="checkbox" data-id="c9-s7"><span>Lo que falta conocer: un mundo poco inventariado</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Estudios sobre micorrizas en bosques de Polylepis o en páramos (citar)</li><li>Microorganismos extremófilos descritos en salares y lagunas altoandinas (citar)</li><li>Sucesión de líquenes y musgos en zonas de retroceso glaciar (citar)</li><li>Fermentaciones tradicionales: separar la tradición documentada de las afirmaciones médicas no demostradas</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Esquema de una micorriza</li><li>Fotografía de líquenes sobre roca (propia o con licencia)</li></ul></div><div><span class="h">Revisión</span><p>Micólogo / microbiólogo</p></div><div><span class="h">Nota para el audio</span><p>Empezar por lo que se huele y se pisa; evitar listas de nombres científicos.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c9-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c9-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c9-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c9-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c10">
+<summary><span class="cn">Cap. 10</span><span class="ct">Bosques de niebla, páramos y bofedales: donde nace el agua</span><span class="cprog" data-prog="c10"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Dónde nace el agua y qué la sostiene? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 6); índice provisional («Ecosistemas andinos»). <b>Conecta con:</b> Las amenazas a estos ecosistemas se tratan en el capítulo 11 y, a escala de territorio, en el 22.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c10-s0"><span>El páramo como esponja de agua</span></label><label class="chk"><input type="checkbox" data-id="c10-s1"><span>Punas y pajonales: el techo habitado</span></label><label class="chk"><input type="checkbox" data-id="c10-s2"><span>Bofedales y turberas de altura</span></label><label class="chk"><input type="checkbox" data-id="c10-s3"><span>Bosques de niebla y la conexión con la Amazonía</span></label><label class="chk"><input type="checkbox" data-id="c10-s4"><span>Lagos, lagunas y salares como ecosistemas</span></label><label class="chk"><input type="checkbox" data-id="c10-s5"><span>Servicios ecosistémicos: qué hace la montaña por las ciudades</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Capacidad de almacenamiento y regulación de agua de páramos y bofedales (verificar estudios)</li><li>Superficie aproximada de cada ecosistema</li><li>Ciudades que dependen del agua de páramos y punas (con fuente)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Esquema del agua de la montaña a la ciudad</li></ul></div><div><span class="h">Revisión</span><p>Ecólogo / hidrólogo</p></div><div><span class="h">Nota para el audio</span><p>El recorrido de una gota de agua como hilo narrativo.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c10-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c10-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c10-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c10-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c11">
+<summary><span class="cn">Cap. 11</span><span class="ct">La red de la vida: interacciones, amenazas y extinciones</span><span class="cprog" data-prog="c11"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué mantiene unido al ecosistema y qué pasa cuando se rompe un hilo? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Tu Nota 2 (especies amenazadas y especies que «ya no habitan este mundo»); índice provisional («Interacciones ecológicas», «Amenazas, extinciones y conservación»). No existía en la guía v2. <b>Conecta con:</b> Cierra la Parte II; la conservación a escala de territorio se retoma en el capítulo 22.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c11-s0"><span>Redes tróficas: del pasto al puma y del puma al cóndor</span></label><label class="chk"><input type="checkbox" data-id="c11-s1"><span>Polinización y dispersión: colibríes, murciélagos, insectos y aves</span></label><label class="chk"><input type="checkbox" data-id="c11-s2"><span>Especies clave: las que sostienen a muchas otras</span></label><label class="chk"><input type="checkbox" data-id="c11-s3"><span>Amenazas: pérdida de hábitat, quemas, sobrepastoreo, caza y tráfico, especies introducidas, enfermedades y contaminación</span></label><label class="chk"><input type="checkbox" data-id="c11-s4"><span>Especies amenazadas: casos emblemáticos</span></label><label class="chk"><input type="checkbox" data-id="c11-s5"><span>Las que ya no están: extinciones documentadas en los Andes</span></label><label class="chk"><input type="checkbox" data-id="c11-s6"><span>Recuperaciones: la vicuña y el manejo comunitario</span></label><label class="chk"><input type="checkbox" data-id="c11-s7"><span>Lo que puede hacer el lector, sin sermón</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Categoría UICN y año de evaluación de cada especie citada</li><li>Extinciones documentadas (por ejemplo, el zambullidor colombiano y peces de lagos altoandinos): confirmar cada caso con la UICN</li><li>Efecto de la trucha introducida y del hongo quitridio sobre peces y anfibios nativos (estudios)</li><li>Cifras de recuperación de la vicuña (censos oficiales, con año)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Diagrama simple de una red trófica andina</li><li>Gráfico de la recuperación de la vicuña</li></ul></div><div><span class="h">Revisión</span><p>Ecólogo / biólogo de la conservación</p></div><div><span class="h">Nota para el audio</span><p>Contar una pérdida y una recuperación, cada una con nombre propio.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c11-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c11-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c11-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c11-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title"><span class="rn">III</span> Montaña hecha cultura</h3><p class="ps-desc">Pueblos y paisaje. Objetivo: mostrar la montaña como parte de la vida cultural, hoy y antes. Entrada de la parte (300–500 palabras): de la vida silvestre a la vida humana, sin cortar el hilo de las conexiones.</p>
+<details class="chap" data-chap="c12">
+<summary><span class="cn">Cap. 12</span><span class="ct">Los primeros andinos</span><span class="cprog" data-prog="c12"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo y cuándo se habitó la altura? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 7); índice provisional («Sociedades, culturas y conocimientos»). <b>Conecta con:</b> Retoma la altura del capítulo 4, ahora en el cuerpo humano.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c12-s0"><span>Poblamiento temprano: cazadores-recolectores y sitios de altura</span></label><label class="chk"><input type="checkbox" data-id="c12-s1"><span>Adaptaciones del cuerpo humano a la altura</span></label><label class="chk"><input type="checkbox" data-id="c12-s2"><span>Domesticación y sedentarización</span></label><label class="chk"><input type="checkbox" data-id="c12-s3"><span>Primeras sociedades monumentales: Caral y Chavín</span></label><label class="chk"><input type="checkbox" data-id="c12-s4"><span>Culturas regionales: Tiwanaku y otras</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Fechas de los sitios clave (usar rangos y fuentes arqueológicas recientes)</li><li>Comparación entre adaptaciones a la altura de distintas poblaciones del mundo (verificar)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Línea de tiempo cultural</li><li>Mapa de sitios arqueológicos</li></ul></div><div><span class="h">Revisión</span><p>Arqueólogo</p></div><div><span class="h">Nota para el audio</span><p>Cuidar la cronología: en audio, referirse a épocas, no a muchas fechas.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c12-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c12-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c12-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c12-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c13">
+<summary><span class="cn">Cap. 13</span><span class="ct">Los Apus y el paisaje sagrado</span><span class="cprog" data-prog="c13"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué significa una montaña para un pueblo andino? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 8); decisión editorial del autor sobre los Apus.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c13-s0"><span>Los Apus como relación cultural con el paisaje (decisión editorial del libro)</span></label><label class="chk"><input type="checkbox" data-id="c13-s1"><span>Pachamama, wakas y apachetas</span></label><label class="chk"><input type="checkbox" data-id="c13-s2"><span>Ayni y reciprocidad con el territorio</span></label><label class="chk"><input type="checkbox" data-id="c13-s3"><span>Rituales vigentes, como los pagos a la tierra</span></label><label class="chk"><input type="checkbox" data-id="c13-s4"><span>Cómo contarlo con respeto, sin exotizar y dando voz a las comunidades</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Nombres y significados en quechua y aimara con grafía correcta</li><li>Apus principales de cada región (verificar con fuentes locales)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Fotografías con permiso explícito de las personas retratadas</li></ul></div><div><span class="h">Revisión</span><p>Antropólogo y personas de las comunidades</p></div><div><span class="h">Nota para el audio</span><p>Si hay testimonios, pedir consentimiento por escrito para citarlos.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c13-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c13-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c13-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c13-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c14">
+<summary><span class="cn">Cap. 14</span><span class="ct">Pueblos vivos</span><span class="cprog" data-prog="c14"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Quiénes son hoy los pueblos de los Andes? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 9).</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c14-s0"><span>Quechuas, aimaras y otros pueblos</span></label><label class="chk"><input type="checkbox" data-id="c14-s1"><span>Lenguas: situación y revitalización</span></label><label class="chk"><input type="checkbox" data-id="c14-s2"><span>Textiles y su simbolismo</span></label><label class="chk"><input type="checkbox" data-id="c14-s3"><span>Fiestas, mercados y trueque</span></label><label class="chk"><input type="checkbox" data-id="c14-s4"><span>Ciudades andinas y nuevas generaciones: música, gastronomía e identidad</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Número de hablantes de quechua y aimara según censos recientes</li><li>Fechas de fiestas principales</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Textiles y fiestas (con permiso)</li><li>Mapa de pueblos y lenguas</li></ul></div><div><span class="h">Revisión</span><p>Antropólogo / lingüista</p></div><div><span class="h">Nota para el audio</span><p>Presentar personas reales, con nombre y contexto, en lugar de generalidades.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c14-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c14-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c14-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c14-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title"><span class="rn">IV</span> Universo andino</h3><p class="ps-desc">Cosmovisión y conocimiento. Objetivo: explicar cómo se pensaba y se piensa el mundo andino, separando siempre lo documentado de lo interpretado. Entrada de la parte (300–500 palabras): cómo leer estas páginas, qué viene de fuentes coloniales y qué de testimonios actuales.</p>
+<details class="chap" data-chap="c15">
+<summary><span class="cn">Cap. 15</span><span class="ct">Mirar el cielo</span><span class="cprog" data-prog="c15"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo se observaba el cielo desde los Andes? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 10).</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c15-s0"><span>La Vía Láctea como río celeste (Mayu)</span></label><label class="chk"><input type="checkbox" data-id="c15-s1"><span>Constelaciones oscuras, como la llama celeste</span></label><label class="chk"><input type="checkbox" data-id="c15-s2"><span>Las Pléyades y su relación con el calendario agrícola</span></label><label class="chk"><input type="checkbox" data-id="c15-s3"><span>Solsticios y calendarios</span></label><label class="chk"><input type="checkbox" data-id="c15-s4"><span>Observatorios y sitios con alineaciones astronómicas</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Sitios arqueoastronómicos y su antigüedad (por ejemplo, Chankillo; verificar)</li><li>Estudios sobre las Pléyades y la predicción de lluvias (citar con cautela)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Infografía del cielo andino con las constelaciones oscuras</li></ul></div><div><span class="h">Revisión</span><p>Arqueoastrónomo</p></div><div><span class="h">Nota para el audio</span><p>Invitar al oyente a salir y mirar el cielo.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c15-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c15-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c15-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c15-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c16">
+<summary><span class="cn">Cap. 16</span><span class="ct">Cosmovisión: tres mundos, una relación</span><span class="cprog" data-prog="c16"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo se organiza el mundo en el pensamiento andino? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 11). <b>Conecta con:</b> La reciprocidad ya apareció en el capítulo 13 y vuelve en el 20.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c16-s0"><span>Hanan pacha, kay pacha y ukhu pacha</span></label><label class="chk"><input type="checkbox" data-id="c16-s1"><span>Dualidad y complementariedad</span></label><label class="chk"><input type="checkbox" data-id="c16-s2"><span>Reciprocidad como principio</span></label><label class="chk"><input type="checkbox" data-id="c16-s3"><span>Tiempo y espacio: el concepto de pacha</span></label><label class="chk"><input type="checkbox" data-id="c16-s4"><span>Diferencias con la visión occidental, sin idealizar</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Términos en quechua con definiciones consistentes</li><li>Distinguir fuentes coloniales de testimonios actuales</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Esquema simple de los tres mundos</li></ul></div><div><span class="h">Revisión</span><p>Antropólogo / historiador de las religiones</p></div><div><span class="h">Nota para el audio</span><p>Definir cada término la primera vez que aparece, también en el texto.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c16-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c16-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c16-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c16-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c17">
+<summary><span class="cn">Cap. 17</span><span class="ct">Memoria sin alfabeto: los quipus</span><span class="cprog" data-prog="c17"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo se guardaba y se transmitía información sin escritura alfabética? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 12).</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c17-s0"><span>Qué es un quipu y cómo se leía</span></label><label class="chk"><input type="checkbox" data-id="c17-s1"><span>Quipus numéricos y la discusión sobre quipus narrativos</span></label><label class="chk"><input type="checkbox" data-id="c17-s2"><span>Yupana y tocapu</span></label><label class="chk"><input type="checkbox" data-id="c17-s3"><span>Quipucamayoc: los especialistas</span></label><label class="chk"><input type="checkbox" data-id="c17-s4"><span>Estudios recientes y bases de datos de quipus</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Cantidad de quipus conservados en colecciones (verificar)</li><li>Estado actual de los intentos de descifrado</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Un quipu de museo (licencia o permiso)</li><li>Diagrama de nudos y su valor numérico</li></ul></div><div><span class="h">Revisión</span><p>Especialista en quipus</p></div><div><span class="h">Nota para el audio</span><p>Explicar los nudos con una analogía sonora o táctil.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c17-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c17-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c17-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c17-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title"><span class="rn">V</span> Secretos de una civilización</h3><p class="ps-desc">Ingenio andino. El título es tuyo; el comité sugiere acompañarlo con un subtítulo sobrio (por ejemplo, «El ingenio andino, con evidencia») para alejarlo de la pseudohistoria: decisión pendiente. Objetivo: mostrar logros reales con evidencia. Entrada de la parte (300–500 palabras): qué se sabe, qué se debate y qué es especulación; las tres etiquetas que usará la parte.</p>
+<details class="chap" data-chap="c18">
+<summary><span class="cn">Cap. 18</span><span class="ct">Cultivar en vertical</span><span class="cprog" data-prog="c18"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo alimentó la altura a millones de personas? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 13), corregida; índice provisional («Agricultura y sistemas productivos»). <b>Conecta con:</b> Se apoya en los pisos del capítulo 5 y en los parientes silvestres del capítulo 8.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c18-s0"><span>Andenes, waru waru y qochas</span></label><label class="chk"><input type="checkbox" data-id="c18-s1"><span>Domesticación andina: papa, quinua, kiwicha, oca, olluco y tarwi; llama, alpaca y cuy</span></label><label class="chk"><input type="checkbox" data-id="c18-s2"><span>El maíz: llegó desde Mesoamérica y en los Andes se diversificó</span></label><label class="chk"><input type="checkbox" data-id="c18-s3"><span>Chuño, almacenamiento y qollqas</span></label><label class="chk"><input type="checkbox" data-id="c18-s4"><span>El control vertical de los pisos ecológicos (John Murra): una comunidad, varias alturas</span></label><label class="chk"><input type="checkbox" data-id="c18-s5"><span>Moray: terrazas circulares y la hipótesis del laboratorio agrícola (señalar el debate)</span></label><label class="chk"><input type="checkbox" data-id="c18-s6"><span>Diversidad de papas y seguridad alimentaria hoy</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Número de variedades de papa nativas (citar fuente)</li><li>Superficie de andenes en uso</li><li>Valor nutricional de los cultivos andinos</li><li>Origen del maíz y fecha de su llegada a los Andes (fuentes arqueobotánicas)</li><li>Edición que se cite de Murra sobre el control vertical</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Andenes y waru waru (foto aérea o esquema)</li><li>Mapa de origen de cultivos</li></ul></div><div><span class="h">Revisión</span><p>Agrónomo / arqueólogo</p></div><div><span class="h">Nota para el audio</span><p>Usar sabores, texturas y recetas como puerta de entrada.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c18-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c18-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c18-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c18-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c19">
+<summary><span class="cn">Cap. 19</span><span class="ct">Caminos, puentes y piedra</span><span class="cprog" data-prog="c19"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo se construyó en una geografía tan difícil? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 14), corregida.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c19-s0"><span>El Qhapaq Ñan: la red de caminos y su reconocimiento como patrimonio</span></label><label class="chk"><input type="checkbox" data-id="c19-s1"><span>Chasquis y la comunicación</span></label><label class="chk"><input type="checkbox" data-id="c19-s2"><span>Puentes colgantes de fibra y su renovación anual</span></label><label class="chk"><input type="checkbox" data-id="c19-s3"><span>Arquitectura de piedra y comportamiento sísmico</span></label><label class="chk"><input type="checkbox" data-id="c19-s4"><span>Cusco y Machu Picchu</span></label><label class="chk"><input type="checkbox" data-id="c19-s5"><span>Ingeniería del agua: Tipón, canales y fuentes</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Longitud de la red de caminos (verificar fuente reciente)</li><li>Fechas y funciones de los sitios (usar fuentes arqueológicas)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Mapa del Qhapaq Ñan</li><li>Esquema de un puente colgante</li></ul></div><div><span class="h">Revisión</span><p>Arqueólogo / ingeniero civil</p></div><div><span class="h">Nota para el audio</span><p>Describir una travesía de un chasqui como relato.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c19-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c19-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c19-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c19-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c20">
+<summary><span class="cn">Cap. 20</span><span class="ct">El Tawantinsuyu: poder, organización y caída</span><span class="cprog" data-prog="c20"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo funcionó un imperio andino y qué pasó con él? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 15).</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c20-s0"><span>Los cuatro suyus y la administración del territorio</span></label><label class="chk"><input type="checkbox" data-id="c20-s1"><span>Reciprocidad, mit'a y redistribución</span></label><label class="chk"><input type="checkbox" data-id="c20-s2"><span>Expansión y límites</span></label><label class="chk"><input type="checkbox" data-id="c20-s3"><span>La conquista española y el colapso</span></label><label class="chk"><input type="checkbox" data-id="c20-s4"><span>Continuidades culturales después de la conquista</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Cronología del Tawantinsuyu (rangos, con fuentes)</li><li>Estimaciones demográficas (señalar el debate)</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Mapa del imperio y sus suyus</li><li>Línea de tiempo</li></ul></div><div><span class="h">Revisión</span><p>Historiador</p></div><div><span class="h">Nota para el audio</span><p>Ni idealizar ni demonizar; mostrar discusiones abiertas como tales.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c20-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c20-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c20-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c20-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title"><span class="rn">VI</span> Futuro de los Andes</h3><p class="ps-desc">Desafíos y posibilidades. Objetivo: conectar pasado y presente con decisiones reales. Entrada de la parte (300–500 palabras): lo que el pasado de la cordillera permite entender de su futuro.</p>
+<details class="chap" data-chap="c21">
+<summary><span class="cn">Cap. 21</span><span class="ct">Un clima en cambio</span><span class="cprog" data-prog="c21"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué le pasa a la montaña cuando el clima cambia? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 16). <b>Conecta con:</b> Retoma los glaciares del capítulo 3 y el agua del capítulo 10. Es el capítulo que más envejece: revisarlo en cada edición.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c21-s0"><span>Retroceso glaciar y su ritmo</span></label><label class="chk"><input type="checkbox" data-id="c21-s1"><span>Agua para ciudades y valles</span></label><label class="chk"><input type="checkbox" data-id="c21-s2"><span>Agricultura, heladas y eventos extremos</span></label><label class="chk"><input type="checkbox" data-id="c21-s3"><span>Riesgos: aluviones y deshielos</span></label><label class="chk"><input type="checkbox" data-id="c21-s4"><span>Adaptación en comunidades andinas</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Pérdida de superficie glaciar (datos recientes, con año)</li><li>Proyecciones de disponibilidad de agua</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Comparativas de glaciares antes y después (con licencia)</li><li>Gráfico simple de retroceso</li></ul></div><div><span class="h">Revisión</span><p>Glaciólogo / climatólogo</p></div><div><span class="h">Nota para el audio</span><p>Cifras redondeadas y siempre con el año del dato.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c21-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c21-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c21-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c21-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c22">
+<summary><span class="cn">Cap. 22</span><span class="ct">Riqueza, tensión y conservación</span><span class="cprog" data-prog="c22"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Cómo equilibrar desarrollo, recursos y cuidado de la montaña? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 17); índice provisional («Economía, tecnología y transformaciones del territorio»). <b>Conecta con:</b> Continúa, a escala de territorio, las amenazas del capítulo 11.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c22-s0"><span>Minería y litio: oportunidades y conflictos</span></label><label class="chk"><input type="checkbox" data-id="c22-s1"><span>Turismo: beneficios y presión sobre los lugares</span></label><label class="chk"><input type="checkbox" data-id="c22-s2"><span>Urbanización de altura</span></label><label class="chk"><input type="checkbox" data-id="c22-s3"><span>Áreas protegidas y conservación</span></label><label class="chk"><input type="checkbox" data-id="c22-s4"><span>Economías sostenibles y casos que funcionan</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Peso de la minería y el turismo en las economías andinas</li><li>Áreas naturales protegidas y su superficie</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Mapa de áreas protegidas y zonas de minería</li><li>Un caso real documentado</li></ul></div><div><span class="h">Revisión</span><p>Economista / ecólogo</p></div><div><span class="h">Nota para el audio</span><p>Presentar varias voces y fuentes; evitar un tono de denuncia o de promoción.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c22-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c22-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c22-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c22-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<details class="chap" data-chap="c23">
+<summary><span class="cn">Cap. 23</span><span class="ct">Herencia y futuro: saberes, ciencia, tecnología e IA</span><span class="cprog" data-prog="c23"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué puede aportar la tecnología a la montaña y qué debe aprender de ella? <span class="wc">Extensión sugerida: 2.000–3.000 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Guía v2 (cap. 18); decisión editorial del autor: la IA aparece solo en el capítulo final.</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="c23-s0"><span>Saberes locales y ciencia: cómo se complementan</span></label><label class="chk"><input type="checkbox" data-id="c23-s1"><span>Satélites, sensores y monitoreo de glaciares y cultivos</span></label><label class="chk"><input type="checkbox" data-id="c23-s2"><span>Inteligencia artificial aplicada: modelos para el clima, la agricultura y las lenguas originarias</span></label><label class="chk"><input type="checkbox" data-id="c23-s3"><span>Ética: datos, comunidades y beneficios compartidos</span></label><label class="chk"><input type="checkbox" data-id="c23-s4"><span>Una visión del futuro posible</span></label></div>
+<div class="ch-meta"><div><span class="h">Datos a verificar</span><ul><li>Proyectos reales y recientes (con nombre, institución y año)</li><li>Límites y riesgos de cada tecnología</li></ul></div><div><span class="h">Imágenes sugeridas</span><ul><li>Esquema de un sistema de monitoreo</li><li>Fotografías de proyectos reales</li></ul></div><div><span class="h">Revisión</span><p>Ingeniero o científico de datos</p></div><div><span class="h">Nota para el audio</span><p>Decisión editorial: la IA aparece solo aquí, como herencia de curiosidad y no como invento antiguo.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="c23-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="c23-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="c23-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="c23-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title">Cierre del libro</h3>
+<details class="chap" data-chap="epi">
+<summary><span class="cn">Epílogo</span><span class="ct">El futuro nace en las montañas</span><span class="cprog" data-prog="epi"></span></summary>
+<div class="chap-body">
+<p class="q"><b>Pregunta guía:</b> ¿Qué se lleva el lector al cerrar el libro? <span class="wc">Extensión sugerida: 1.000–1.500 palabras</span></p>
+<p class="note" style="margin:0 0 6px;"><b>De dónde sale:</b> Título del autor; guía v2 (epílogo).</p>
+<span class="h">Temas y subtemas a escribir</span>
+<div class="subs"><label class="chk"><input type="checkbox" data-id="epi-s0"><span>Volver a la escena del prólogo, ahora con otra mirada</span></label><label class="chk"><input type="checkbox" data-id="epi-s1"><span>Las tres o cuatro ideas centrales del libro, sin repetir capítulos</span></label><label class="chk"><input type="checkbox" data-id="epi-s2"><span>Una invitación concreta (mirar, visitar, apoyar, aprender)</span></label><label class="chk"><input type="checkbox" data-id="epi-s3"><span>Frase final pensada para ser escuchada</span></label></div>
+<div class="ch-meta"><div><span class="h">Imágenes sugeridas</span><ul><li>Una imagen final, la mejor del libro</li></ul></div><div><span class="h">Revisión</span><p>Lector externo</p></div><div><span class="h">Nota para el audio</span><p>Es el cierre del audiolibro: grabar con especial cuidado.</p></div></div>
+<div class="qa"><span class="h">Control de calidad</span><label class="chk"><input type="checkbox" data-id="epi-q0"><span>Borrador completo</span></label><label class="chk"><input type="checkbox" data-id="epi-q1"><span>Revisado por especialista</span></label><label class="chk"><input type="checkbox" data-id="epi-q2"><span>Imágenes con licencia y texto alternativo</span></label><label class="chk"><input type="checkbox" data-id="epi-q3"><span>Versión pensada para el oído (sin depender de imágenes)</span></label></div>
+</div>
+</details>
+<h3 class="ps-title">Material final</h3>
+<details class="chap" data-chap="back"><summary><span class="cn">Anexos</span><span class="ct">Material al final del libro</span><span class="cprog" data-prog="back"></span></summary>
+<div class="chap-body"><span class="h">Piezas a preparar</span><div class="subs"><label class="chk"><input type="checkbox" data-id="b-0"><span>Glosario (términos quechuas, aimaras y científicos, con pronunciación)</span></label><label class="chk"><input type="checkbox" data-id="b-1"><span>Línea de tiempo general</span></label><label class="chk"><input type="checkbox" data-id="b-2"><span>Bibliografía comentada por parte</span></label><label class="chk"><input type="checkbox" data-id="b-3"><span>Créditos de imágenes y licencias</span></label><label class="chk"><input type="checkbox" data-id="b-4"><span>Agradecimientos a revisores y comunidades</span></label><label class="chk"><input type="checkbox" data-id="b-5"><span>Sobre el autor</span></label><label class="chk"><input type="checkbox" data-id="b-6"><span>Hoja de créditos con datos legales (ISBN, depósito legal, edición y fecha)</span></label><label class="chk"><input type="checkbox" data-id="b-7"><span>Fe de erratas y registro de versiones</span></label></div>
+<p class="note">Estas piezas dan rigor y valor de consulta sin aumentar demasiado el peso del archivo.</p></div></details>
+</div>
+</div>
+</section>
+<!-- 07 CIENCIA -->
+<section id="ciencia">
+  <div class="wrap">
+    <div class="eyebrow">07 · Calidad científica</div>
+    <h2>Protocolo de validación, con una ventaja digital</h2>
+    <p class="subtitle">Un libro digital se puede corregir y actualizar después de publicado. Eso baja el riesgo de un error, pero no reemplaza la revisión previa: lo que sale mal en una reseña pública no se borra.</p>
+    <div class="grid-3">
+      <div class="card"><h3>1. Revisión por parte</h3><p>Un especialista por área (geología, biología —con micología y microbiología para el capítulo 9—, antropología e historia) revisa solo su parte, con checklist y plazo. Se puede enviar un borrador digital gratuito como copia de revisión.</p></div>
+      <div class="card"><h3>2. Fuentes trazables</h3><p>Cada cifra, taxón o afirmación histórica con fuente en una bibliografía comentada. Las partes IV y V requieren etiquetar lo documentado frente a lo interpretado.</p></div>
+      <div class="card"><h3>3. Edición viva</h3><p>Registro de versiones y fe de erratas pública. Definir qué contenido envejece (glaciares, especies en riesgo, tecnología) y revisarlo cada año.</p></div>
+    </div>
+    <p style="color:var(--paper-dim); font-size:.9rem; margin-top:18px;">La vía más económica para conseguir revisores es un convenio de colaboración con una universidad o instituto andino, no un pago. Un agradecimiento visible en el libro suele ser un buen intercambio.</p>
+    <div class="callout"><b>Lo que esta guía no es:</b> el «comité de expertos» que firma esta auditoría es simulado. Sus puntajes orientan, pero no equivalen a una revisión científica. Los agentes de IA del proyecto (investigador y auditor científico) hacen una primera pasada de fuentes y de consistencia; la validación final de cada parte corresponde a especialistas humanos.</div>
+  </div>
+</section>
+
+<!-- 08 IDENTIDAD -->
+<section id="identidad">
+  <div class="wrap">
+    <div class="eyebrow">08 · Identidad editorial y diseño</div>
+    <h2>Diseñar para una miniatura y para un celular</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Portada y nombre</h3>
+        <ul class="plain">
+          <li><b>La portada se juzga en miniatura.</b> Debe leerse el título a un tamaño muy pequeño: una imagen, tipografía grande, pocos elementos.</li>
+          <li><b>Medidas:</b> la portada del ebook en KDP se recomienda alrededor de 1.600 × 2.560 px (proporción 1,6:1), JPEG de alta calidad; confirmar en las guías vigentes.</li>
+          <li><b>Nombre:</b> corto, buscable y distinto. Evitar títulos genéricos como "Los Andes: guía ilustrada". Verificar disponibilidad antes de registrar la marca.</li>
+          <li><b>Subtítulo:</b> en Amazon trabaja como palabra clave; debe decir con claridad qué es el libro.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sistema visual y tipografía</h3>
+        <ul class="plain">
+          <li><b>Reflowable:</b> el lector elige la fuente y el tamaño. El diseño se hace con jerarquía de títulos, espaciado y estilos consistentes, no con tipografías propias.</li>
+          <li><b>Infografías y mapas:</b> diseñar para pantalla vertical de celular, con texto grande y pocos elementos, y acompañados de un resumen en texto.</li>
+          <li><b>Color:</b> paleta derivada de los pisos altitudinales (verde puna, ocre altiplánico, azul glaciar) para mapas e ilustraciones.</li>
+          <li><b>Accesibilidad:</b> texto alternativo en cada imagen. Sirve también a lectores con discapacidad visual y al audiolibro.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 FORMATOS Y PRODUCCION -->
+<section id="produccion">
+  <div class="wrap">
+    <div class="eyebrow">09 · Formatos y producción</div>
+    <h2>Del ebook al audiolibro, y el físico cuando toque</h2>
+
+    <h3 style="margin-top:8px;">Decisión técnica clave: reflowable, fixed layout o híbrido</h3>
+    <div class="tbl-scroll">
+    <table class="data">
+      <tr><th>Opción</th><th>Ventajas</th><th>Desventajas</th><th>Cuándo usarla</th></tr>
+      <tr><td><strong>Reflowable</strong> (texto que se adapta)</td><td>Lectura cómoda en celular, tamaño de fuente ajustable, archivo liviano.</td><td>Menos control sobre el diseño de las imágenes.</td><td><strong>Recomendada para el primer ebook.</strong></td></tr>
+      <tr><td><strong>Fixed layout</strong> (página fija)</td><td>Control total del diseño, ideal para infografías y mapas a página completa.</td><td>No permite cambiar el tamaño de fuente; archivos pesados; incómodo en celular; la herramienta gratuita de Amazon solo sirve para publicar en Amazon.</td><td>Una edición visual premium futura.</td></tr>
+      <tr><td><strong>Híbrido</strong></td><td>Texto reflowable con imágenes optimizadas dentro del flujo.</td><td>Requiere cuidado con el tamaño y el formato de cada imagen.</td><td>La opción práctica para este libro.</td></tr>
+    </table>
+    </div>
+    <p class="note">Amazon exige que los ebooks que contienen solo imágenes se suban en diseño fijo; un libro con texto real puede ser reflowable. Para fixed layout se pide JPEG de al menos 300 ppi. Confirmar requisitos en la guía vigente de KDP.</p>
+
+    <h3 style="margin-top:34px;">El peso del archivo cuesta dinero</h3>
+    <p class="subtitle" style="margin-bottom:16px;">En la opción de regalía del 70 %, Amazon descuenta US$ 0.15 por cada MB del archivo antes de calcular tu parte (en Amazon.com). Rango de precio para el 70 %: de US$ 2.99 a US$ 12.99 desde el 7 de julio de 2026 (antes el tope era US$ 9.99). La opción del 35 % no descuenta por peso.</p>
+    <div class="tbl-scroll">
+    <table class="data">
+      <tr><th>Peso del archivo</th><th>Costo de entrega</th><th>Regalía 70 % a US$ 9.99</th><th>Regalía 70 % a US$ 12.99</th></tr>
+      <tr><td>2 MB (casi solo texto)</td><td>US$ 0.30</td><td>US$ 6.78</td><td>US$ 8.88</td></tr>
+      <tr><td>5 MB</td><td>US$ 0.75</td><td>US$ 6.47</td><td>US$ 8.57</td></tr>
+      <tr><td>10 MB</td><td>US$ 1.50</td><td>US$ 5.94</td><td>US$ 8.04</td></tr>
+      <tr><td>20 MB</td><td>US$ 3.00</td><td>US$ 4.89</td><td>US$ 6.99</td></tr>
+      <tr><td>Referencia: opción 35 %</td><td>US$ 0</td><td>US$ 3.50</td><td>US$ 4.55</td></tr>
+    </table>
+    </div>
+    <p class="note">Cálculo: 70 % × (precio − costo de entrega). Antes de impuestos y sin considerar la retención de la sección 14. La opción del 35 % empieza a pagar más desde ~33 MB a US$ 9.99 y desde ~43 MB a US$ 12.99.</p>
+
+    <h3 style="margin-top:34px;">Fase 2: audiolibro</h3>
+    <div class="grid-2">
+      <div class="card"><h3>Producción</h3><ul class="plain">
+        <li><b>Duración:</b> como regla práctica, ~9.000 palabras por hora terminada; un libro de 50.000–76.000 palabras daría unas 5.5–8.5 horas.</li>
+        <li><b>Narrador profesional:</b> reportes de 2026 sitúan el costo entre US$ 100 y US$ 400 por hora terminada (hay quien cobra más). Alternativa: reparto de regalías, o narración propia con buen audio.</li>
+        <li><b>Voz sintética:</b> algunos distribuidores la aceptan si se declara. Verificar las reglas vigentes antes de decidir.</li>
+        <li><b>Adaptación:</b> reescribir pasajes que dependen de la imagen. Un audiolibro no muestra mapas.</li>
+      </ul></div>
+      <div class="card"><h3>Distribución</h3><ul class="plain">
+        <li><b>ACX (Audible):</b> regalía de 40 % exclusiva o 25 % no exclusiva, pero solo admite titulares con domicilio, identificación fiscal y cuenta bancaria en EE. UU., Reino Unido, Canadá o Irlanda. Perú no está incluido (consultado en diciembre de 2026): para llegar a Audible hay que pasar por un agregador.</li>
+        <li><b>Agregadores (Voices by INaudio, antes Findaway Voices):</b> llegan a más de 40 plataformas (Spotify, Apple Books, Kobo, Google Play, bibliotecas) sin exclusividad. Los porcentajes publicados varían entre fuentes; confirmar los vigentes.</li>
+        <li>Cada formato necesita su propio ISBN (sección 10).</li>
+      </ul></div>
+    </div>
+
+    <h3 style="margin-top:34px;">Fase 3: edición física, cuando exista demanda</h3>
+    <div class="grid-2">
+      <div class="card"><h3>Impresión bajo demanda</h3><p>Amazon KDP imprime y envía por pedido, sin tirada ni inventario. Paga 60 % del precio de lista menos el costo de impresión (si el precio de lista es de US$ 9.99 o más). Es la forma más barata de probar un físico.</p></div>
+      <div class="card"><h3>Offset en Lima, si la demanda lo justifica</h3><p>Referencias de imprentas de Lima: tapa dura desde ~S/ 35 por ejemplar, tapa blanda desde ~S/ 8–16. El offset conviene desde ~500 ejemplares. Papel couché de 115–135 g para fotografía. Son cifras referenciales, no cotizaciones.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PI -->
+<section id="pi">
+  <div class="wrap">
+    <div class="eyebrow">10 · Propiedad intelectual</div>
+    <h2>Trámites reales, y las imágenes como punto más delicado</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>ISBN y Depósito Legal (BNP)</h3>
+        <ul class="plain">
+          <li><b>Costo:</b> gratuito, en línea por el sistema RISBN de la Biblioteca Nacional del Perú.</li>
+          <li><b>Plazo:</b> unos 3 días hábiles tras presentar todos los requisitos; las solicitudes incompletas se eliminan a los 30 días.</li>
+          <li><b>Cuándo pedirlo:</b> con el título y el formato ya cerrados, cerca de la publicación. El trámite es rápido y gratuito; pedirlo antes solo arriesga registrar un título que luego cambie.</li>
+          <li><b>Ebooks:</b> la BNP indica que los libros electrónicos también deben solicitar ISBN para ingresar al circuito comercial. Amazon no lo exige para publicar, pero conviene tenerlo para distribuir en otras plataformas.</li>
+          <li><b>Un ISBN por formato:</b> ebook, audiolibro y físico se registran por separado.</li>
+          <li><b>Hoja de créditos:</b> la ley exige datos obligatorios (título, edición, mes y año, autor, razón social y domicilio del editor, número de depósito legal) en publicaciones impresas o digitales. En ebooks no es obligatorio indicar impresor ni tiraje.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Registro de marca (INDECOPI)</h3>
+        <ul class="plain">
+          <li><b>Costo:</b> S/ 534.90 por clase (S/ 401.20 con descuento MYPE: RUC activo y REMYPE vigente).</li>
+          <li><b>Plazo:</b> ~45 días hábiles en promedio si no hay oposición; máximo legal 180.</li>
+          <li><b>Primero en registrar:</b> el derecho es de quien presenta primero. Registrar el nombre en cuanto se decida.</li>
+          <li><b>Para qué sirve:</b> la marca tiene más sentido para el nombre de una colección o de un sello que para un solo título. Consultarlo con un abogado antes de pagar la tasa.</li>
+          <li><b>Vigencia:</b> 10 años renovables, solo en Perú. Para el mercado hispanohablante, evaluar la Decisión 486 (CAN) y el Protocolo de Madrid.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h3>Imágenes, mapas e ilustraciones</h3>
+      <p>Cada imagen necesita licencia clara para uso comercial en ebook, audiolibro (portada) y futuras ediciones. Prioriza: material propio, ilustraciones y mapas encargados con contrato de cesión, y fuentes de dominio público o licencias abiertas, verificando las condiciones de cada archivo. Las licencias suelen especificar formato y territorio: conviene que cubran también formatos futuros (audio, impreso, traducciones), para no pagar dos veces.</p>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h3>Uso de IA en el proceso</h3>
+      <p>Amazon KDP distingue entre contenido <b>generado</b> por IA (texto, imágenes o traducciones creados por la herramienta), que debe declararse al publicar, y contenido <b>asistido</b> por IA (tú escribes y la herramienta ayuda a investigar, revisar o corregir), que no requiere declaración. Un texto redactado por la IA sigue contando como generado aunque después lo edites. La regla del proyecto —el autor escribe, la IA asiste y sus propuestas quedan separadas en borradores y revisiones— mantiene esa frontera clara y documentada. Los distribuidores de audio tienen reglas propias para la voz sintética. Las políticas cambian con frecuencia: revisar la vigente de KDP y del agregador antes de publicar.</p>
+    </div>
+    <p class="note">Esta sección resume trámites y tasas publicados por fuentes oficiales y especializadas; no constituye asesoría legal. Confirmar montos y requisitos vigentes en bnp.gob.pe, indecopi.gob.pe y con un abogado de propiedad intelectual.</p>
+  </div>
+</section>
+
+<!-- 11 NEGOCIO -->
+<section id="negocio">
+  <div class="wrap">
+    <div class="eyebrow">11 · Modelo de negocio</div>
+    <h2>Amazon como ancla, con decisiones abiertas</h2>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Ancla</span><h3>Amazon KDP</h3><p>Mayor alcance, sin costo de alta y con pago por venta. Publicar en las tiendas que importan al público hispanohablante (.com, .es, .com.mx) y revisar los precios locales de cada una.</p></div>
+      <div class="card"><span class="tag">Decisión</span><h3>KDP Select o distribución amplia</h3><p>Select exige exclusividad del ebook por 90 días a cambio de Kindle Unlimited y otras herramientas. Con libros de imágenes las páginas leídas rinden menos. Decisión que debe tomarse con datos tras el benchmark digital.</p></div>
+      <div class="card"><span class="tag">Control</span><h3>Venta directa desde web propia</h3><p>Mayor margen y datos del lector. Útil para ediciones especiales, versiones educativas y comunidad. Verificar qué pasarelas de pago funcionan con cuentas peruanas.</p></div>
+      <div class="card"><span class="tag">Fase 2</span><h3>Audio vía agregador</h3><p>Llegar a Audible, Spotify, Apple Books y bibliotecas con un solo envío, sin exclusividad.</p></div>
+      <div class="card"><span class="tag">Fase 3</span><h3>Físico por impresión bajo demanda</h3><p>Sin inventario. Si las ventas lo justifican, una edición premium por preventa y offset local.</p></div>
+      <div class="card"><span class="tag">Más adelante</span><h3>Institucional y educativo</h3><p>Licencias para universidades, colegios y bibliotecas. Cobra sentido cuando el libro ya tenga reputación.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 MARKETING -->
+<section id="marketing">
+  <div class="wrap">
+    <div class="eyebrow">12 · Marketing y lanzamiento</div>
+    <h2>En Amazon no hay estantería: hay que traer a la gente</h2>
+    <p class="subtitle">La visibilidad orgánica en Amazon depende de portada, descripción, categorías, palabras clave y reseñas. Pero el empuje más fuerte viene de una audiencia propia que llegue el día del lanzamiento.</p>
+    <div class="grid-2">
+      <div class="card"><h3>Fase 1 — Audiencia (desde ya, durante toda la escritura)</h3><p>Publicar contenido de proceso y divulgación andina en video y redes. Un canal propio de contenido, si ya existe, es un activo directo. Abrir una newsletter con adelantos de capítulos y una lista de espera.</p></div>
+      <div class="card"><h3>Fase 2 — Lectores previos (los 2–3 meses previos al lanzamiento)</h3><p>Enviar copias de revisión gratuitas a lectores, docentes y expertos para reunir reseñas honestas el día del lanzamiento. Considerar la preventa de ebook en KDP; verificar condiciones vigentes.</p></div>
+      <div class="card"><h3>Fase 3 — Lanzamiento</h3><p>Precio de lanzamiento, aviso a la lista, serie de publicaciones por capítulo, colaboraciones con divulgadores y cuentas de naturaleza y cultura andina. Cuidar categorías y palabras clave desde la ficha.</p></div>
+      <div class="card"><h3>Fase 4 — Retención y audio</h3><p>Newsletter recurrente, versión actualizada del libro y lanzamiento del audiolibro como segundo evento, con capítulos de muestra en podcast y video.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 MONETIZACION -->
+<section id="monetizacion">
+  <div class="wrap">
+    <div class="eyebrow">13 · Monetización</div>
+    <h2>Un solo contenido, varios formatos</h2>
+    <div class="grid-4">
+      <div class="card"><h3>Ebook</h3><p style="font-size:.85rem;">Ingreso base, con posibilidad de varias ediciones actualizadas.</p></div>
+      <div class="card"><h3>Audiolibro</h3><p style="font-size:.85rem;">Segundo ingreso, con producción única y venta recurrente.</p></div>
+      <div class="card"><h3>Edición visual premium</h3><p style="font-size:.85rem;">Fixed layout o PDF ilustrado con más imágenes, a precio mayor.</p></div>
+      <div class="card"><h3>Físico</h3><p style="font-size:.85rem;">Bajo demanda o limitado, como edición de colección.</p></div>
+      <div class="card"><h3>Traducciones</h3><p style="font-size:.85rem;">Edición en inglés (ebook y audio) para ampliar el mercado.</p></div>
+      <div class="card"><h3>Educación</h3><p style="font-size:.85rem;">Guías didácticas, cursos cortos y recursos para docentes.</p></div>
+      <div class="card"><h3>Mapas e infografías</h3><p style="font-size:.85rem;">Pósters y láminas digitales, reutilizando el material ya producido.</p></div>
+      <div class="card"><h3>Comunidad</h3><p style="font-size:.85rem;">Newsletter con contenido exclusivo y acceso anticipado.</p></div>
+    </div>
+    <p style="color:var(--paper-dim); font-size:.9rem; margin-top:16px;">Orden recomendado: ebook, audiolibro, material derivado de bajo costo y, solo después, físico y traducciones. Lanzar muchas líneas antes de validar la primera dispersa el esfuerzo.</p>
+  </div>
+</section>
+
+<!-- 14 FINANZAS -->
+<section id="finanzas">
+  <div class="wrap">
+    <div class="eyebrow">14 · Finanzas e impuestos</div>
+    <h2>Un escenario base para la fase digital</h2>
+    <p class="subtitle">Estimación de planeación para el primer ebook de ~170–250 páginas equivalentes, reflowable híbrido. Son rangos referenciales, no cotizaciones. Tipo de cambio de referencia: S/ 3.7 por US$. Esto no constituye asesoría financiera ni tributaria.</p>
+    <div class="tbl-scroll">
+    <table class="data">
+      <tr><th>Partida (fase 1: ebook)</th><th>Estimado (S/)</th><th>Nota</th></tr>
+      <tr><td>Edición y corrección de estilo</td><td>S/ 1,500 – 4,000</td><td>Corrección profesional recomendada.</td></tr>
+      <tr><td>Revisión científica</td><td>S/ 0 – 6,000</td><td>S/ 0 si se logra un convenio académico.</td></tr>
+      <tr><td>Imágenes, mapas e infografías</td><td>S/ 1,000 – 10,000</td><td>La partida más variable; depende de material propio o de dominio público.</td></tr>
+      <tr><td>Portada e identidad</td><td>S/ 300 – 1,500</td><td>Decisión de alto apalancamiento.</td></tr>
+      <tr><td>Maquetación y pruebas en dispositivos</td><td>S/ 0 – 3,000</td><td>S/ 0 si se hace con herramientas gratuitas.</td></tr>
+      <tr><td>ISBN y Depósito Legal</td><td>S/ 0</td><td>Trámite gratuito.</td></tr>
+      <tr><td>Marca INDECOPI</td><td>S/ 400 – 2,500</td><td>Con o sin asesoría legal.</td></tr>
+      <tr><td>Lanzamiento y marketing</td><td>S/ 500 – 3,000</td><td>Principalmente tiempo y contenido propio.</td></tr>
+      <tr><td><strong>Total fase 1</strong></td><td><strong>S/ 3,700 – 30,000</strong></td><td>≈ US$ 1,000 – 8,100</td></tr>
+      <tr><td><strong>Fase 2: audiolibro</strong></td><td><strong>S/ 2,000 – 12,600</strong></td><td>5.5–8.5 h a US$ 100–400 por hora. Menos con reparto de regalías o narración propia.</td></tr>
+      <tr><td><strong>Fase 3: físico</strong></td><td><strong>S/ 0 inicial</strong></td><td>Con impresión bajo demanda. El offset en Lima se evalúa con demanda comprobada.</td></tr>
+    </table>
+    </div>
+
+    <div class="callout"><b>Retención de impuestos de EE. UU.:</b> fuentes especializadas indican que Perú no tiene convenio tributario con EE. UU., por lo que las regalías de ebooks vendidos en Amazon.com tendrían una retención por defecto del 30 %, aun completando la entrevista fiscal (formulario W-8BEN) de KDP. Esa retención aplica a las ventas de Amazon.com y de impresos en .com, .co.jp, .com.au y .ca. Las ventas en otras tiendas, como .es o .com.mx, no figuran en esas listas. Además, los ingresos se declaran en Perú. Antes de publicar, hablar con un contador y confirmar las reglas vigentes.</div>
+
+    <h3 style="margin-top:30px;">Punto de equilibrio (ejemplo ilustrativo)</h3>
+    <p class="subtitle" style="margin-bottom:16px;">Precio US$ 9.99, archivo de 10 MB: regalía de US$ 5.94 por copia. Con retención del 30 %, quedarían ≈ US$ 4.16. Copias necesarias para recuperar la inversión de la fase 1:</p>
+    <div class="tbl-scroll">
+    <table class="data">
+      <tr><th>Escenario de inversión</th><th>Tienda sin retención (US$ 5.94)</th><th>Amazon.com con retención (≈ US$ 4.16)</th></tr>
+      <tr><td>Bajo (≈ US$ 1,000)</td><td>~170 copias</td><td>~240 copias</td></tr>
+      <tr><td>Alto (≈ US$ 8,100)</td><td>~1,365 copias</td><td>~1,950 copias</td></tr>
+    </table>
+    </div>
+    <p class="note">No incluye impuestos peruanos ni el costo del tiempo de trabajo. No hay garantía de ventas: contrastar con el rendimiento real de libros comparables (benchmark digital de la sección 04). Empezar por el escenario bajo reduce el riesgo.</p>
+  </div>
+</section>
+
+<!-- 15 RIESGOS -->
+<section id="riesgos">
+  <div class="wrap">
+    <div class="eyebrow">15 · Matriz de riesgos</div>
+    <h2>Lo que puede salir mal, ordenado por prioridad</h2>
+    <div class="tbl-scroll">
+    <table class="data">
+      <tr><th>Riesgo</th><th>Prob.</th><th>Impacto</th><th>Mitigación</th><th>Prioridad</th></tr>
+      <tr><td><strong>Invisibilidad en Amazon: nadie encuentra el libro</strong></td><td>Alta</td><td>Alto</td><td>Audiencia propia previa, reseñas de lectores previos, portada probada en miniatura, categorías y palabras clave investigadas.</td><td><span class="risk-lvl risk-alto">Crítica</span></td></tr>
+      <tr><td><strong>Impuestos: retención del 30 % y declaración en Perú</strong></td><td>Alta</td><td>Medio</td><td>Completar la entrevista fiscal, consultar con un contador, evaluar tiendas sin retención y planificar el precio.</td><td><span class="risk-lvl risk-alto">Crítica</span></td></tr>
+      <tr><td><strong>Contenido publicado sin revisión científica adecuada</strong></td><td>Media</td><td>Alto</td><td>Protocolo por parte (sección 07) antes de publicar; fe de erratas pública.</td><td><span class="risk-lvl risk-alto">Crítica</span></td></tr>
+      <tr><td><strong>Ritmo de dos sesiones por semana: el libro se alarga y pierde impulso</strong></td><td>Alta</td><td>Alto</td><td>Elegir un escenario de ritmo (sección 17), cerrar una parte piloto, apoyarse en los agentes para la investigación y aplicar la regla de continuidad del plan de trabajo.</td><td><span class="risk-lvl risk-alto">Crítica</span></td></tr>
+      <tr><td>Imágenes sin licencia clara o que no cubren formatos futuros</td><td>Media</td><td>Alto</td><td>Contratos de cesión, fuentes verificadas y licencias amplias desde el inicio.</td><td><span class="risk-lvl risk-medio">Alta</span></td></tr>
+      <tr><td>Archivo pesado o mal maquetado que se ve mal en celulares</td><td>Media</td><td>Medio</td><td>Optimizar imágenes, probar en varios dispositivos con las herramientas de vista previa de Amazon.</td><td><span class="risk-lvl risk-medio">Alta</span></td></tr>
+      <tr><td>Dependencia de una sola plataforma (reglas, cuenta, pagos)</td><td>Media</td><td>Alto</td><td>Mantener copias de todo, lista de correo propia y distribución en otras tiendas cuando convenga.</td><td><span class="risk-lvl risk-medio">Media</span></td></tr>
+      <tr><td>Otro proyecto registra el nombre antes</td><td>Baja</td><td>Medio</td><td>Registrar la marca apenas se decida el nombre.</td><td><span class="risk-lvl risk-medio">Media</span></td></tr>
+      <tr><td>Percepción de menor prestigio por ser solo digital</td><td>Media</td><td>Medio</td><td>Revisión científica visible, reseñas de expertos y, con ventas, una edición física premium.</td><td><span class="risk-lvl risk-medio">Media</span></td></tr>
+      <tr><td>Piratería del archivo digital</td><td>Media</td><td>Bajo</td><td>Opciones de protección de la plataforma; el valor está en la versión actualizada y la comunidad.</td><td><span class="risk-lvl risk-bajo">Baja</span></td></tr>
+      <tr><td>Dispersión por querer hacer todos los formatos a la vez</td><td>Media</td><td>Medio</td><td>Secuencia por fases con entregables pequeños (sección 17).</td><td><span class="risk-lvl risk-medio">Media</span></td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- 16 FODA -->
+<section id="foda">
+  <div class="wrap">
+    <div class="eyebrow">16 · Análisis FODA</div>
+    <h2>Con acciones concretas</h2>
+    <div class="foda-grid">
+      <div class="foda-cell f"><h4>Fortalezas</h4><ul>
+        <li><b>Concepto y arco narrativo definidos</b> — acción: cerrar manuscrito piloto de una parte completa (sugerida: la Parte II, donde ya hay notas).</li>
+        <li><b>Decisiones editoriales propias y respetuosas</b> (Apus, IA al final) — acción: declararlas en la contraportada y la ficha.</li>
+        <li><b>Baja barrera de capital</b> — acción: aprovecharla para invertir en calidad de edición y portada.</li>
+      </ul></div>
+      <div class="foda-cell o"><h4>Oportunidades</h4><ul>
+        <li><b>Hueco de divulgación andina en español, digital y rigurosa</b> — acción: verificarlo con el benchmark digital.</li>
+        <li><b>Escalera de formatos</b> (audio, inglés, premium) — acción: escribir desde ya pensando en el oído.</li>
+        <li><b>Edición viva y actualizable</b> — acción: calendario anual de revisión.</li>
+      </ul></div>
+      <div class="foda-cell d"><h4>Debilidades</h4><ul>
+        <li><b>Identidad de marca y diseño sin definir</b> — acción: cerrar nombre, portada y sistema visual antes de la maquetación (fase 3).</li>
+        <li><b>Sin audiencia propia sobre el tema</b> — acción: empezar contenido de proceso ya.</li>
+        <li><b>Sin red de revisores confirmada</b> — acción: contactar universidades en paralelo a la escritura.</li>
+        <li><b>Tiempo de escritura limitado</b> (dos horas por semana) — acción: elegir escenario de ritmo y proteger las sesiones.</li>
+      </ul></div>
+      <div class="foda-cell a"><h4>Amenazas</h4><ul>
+        <li><b>Ruido y competencia en Amazon</b> — acción: nicho claro, reseñas y portada fuerte.</li>
+        <li><b>Retención tributaria y cambios de políticas de la plataforma</b> — acción: asesoría contable y diversificación gradual.</li>
+        <li><b>Percepción de obra menor por ser solo digital</b> — acción: rigor visible y edición física posterior.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow">17 · Roadmap</div>
+    <h2>Del índice al audiolibro</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="phase">Fase 0 · Primeras 4–6 semanas</div><h4>Fundamentos y benchmark digital</h4><p>Índice maestro aprobado (17 de diciembre de 2026). Elegir el escenario de ritmo (tabla de abajo). Hacer el benchmark en Amazon y decidir reflowable híbrido. Abrir la cuenta de KDP, completar la entrevista fiscal y hacer la primera consulta con un contador. Empezar a probar nombres; la marca y el ISBN esperan a que el título esté cerrado.</p></div>
+      <div class="tl-item"><div class="phase">Fase 1 · Desde ya, en paralelo</div><h4>Audiencia</h4><p>Contenido de proceso, newsletter y lista de espera. Contactar posibles revisores.</p></div>
+      <div class="tl-item"><div class="phase">Fase 2 · 11–35 meses, según escenario</div><h4>Escritura por partes</h4><p>Usar el índice maestro de 23 capítulos como calendario de sesiones (Anexo 06A, con casillas de avance): martes de investigación, jueves de escritura. Cada parte pasa por revisión científica al terminar, no al final de todo el libro. Plan de imágenes y licencias capítulo por capítulo. Parte piloto sugerida: la II, donde ya existen tus notas.</p></div>
+      <div class="tl-item"><div class="phase">Fase 3 · 2–3 meses, al cerrar el manuscrito</div><h4>Diseño y maquetación</h4><p>Portada probada en miniatura, mapas e infografías, maquetación y pruebas en varios dispositivos. Corrección de estilo final. Con el título ya cerrado: ISBN y, si se decide, registro de marca.</p></div>
+      <div class="tl-item"><div class="phase">Fase 4 · Los 2–3 meses previos al lanzamiento</div><h4>Lectores previos y reseñas</h4><p>Copias de revisión a lectores, docentes y expertos. Ficha de Amazon, palabras clave y categorías.</p></div>
+      <div class="tl-item"><div class="phase">Fase 5 · Lanzamiento</div><h4>Lanzamiento del ebook</h4><p>Publicar, activar la lista, medir ventas, reseñas y devoluciones. Decidir entre KDP Select y distribución amplia con datos.</p></div>
+      <div class="tl-item"><div class="phase">Fase 6 · 4–6 meses después del lanzamiento</div><h4>Audiolibro</h4><p>Adaptar al oído, elegir narración, registrar su ISBN y distribuir por agregador (ACX no admite titulares con residencia en Perú).</p></div>
+      <div class="tl-item opt"><div class="phase">Fase 7 · Después (opcional)</div><h4>Segunda edición, inglés y físico</h4><p>Versión actualizada, edición en inglés, edición visual premium y físico por impresión bajo demanda, según demanda real.</p></div>
+    </div>
+
+    <h3 style="margin-top:10px;">Cuánto tarda, según cómo se usen las dos sesiones</h3>
+    <div class="tbl-scroll">
+    <table class="data">
+      <tr><th>Escenario</th><th>Palabras por semana</th><th>Borrador</th><th>Ebook publicado</th></tr>
+      <tr><td><strong>A. Plan aprobado:</strong> martes de investigación, jueves de escritura</td><td>~500</td><td>23–35 meses (libro completo, 50.000–76.000 palabras)</td><td>27–41 meses</td></tr>
+      <tr><td><strong>B. Dos sesiones de escritura:</strong> los agentes preparan la investigación entre sesiones</td><td>~1.000</td><td>12–18 meses (libro completo)</td><td>16–24 meses</td></tr>
+      <tr><td><strong>C. Por volúmenes, al ritmo A:</strong> el primer ebook es el Volumen 1 (apertura y Partes I y II)</td><td>~500</td><td>11–17 meses (24.000–36.000 palabras)</td><td>15–23 meses</td></tr>
+    </table>
+    </div>
+    <p class="note">Cálculo: 400–600 palabras por sesión de escritura de una hora. «Ebook publicado» suma 4–6 meses de diseño, lectores previos y lanzamiento. No descuenta semanas perdidas: conviene añadir un 10–20 % de margen. Los fundamentos y la audiencia corren en paralelo.</p>
+    <div class="callout"><b>Decisión pendiente del autor:</b> el plazo de 9–14 meses de la versión 2 suponía escribir todos los días y no es compatible con dos sesiones por semana. Los escenarios B y C son las dos maneras de acercarse a ese plazo sin cambiar el horario; el C además encaja con la idea de un «primer volumen digital» como prueba de concepto. La elección se registra en <code>00_GESTION/REGISTRO_DE_DECISIONES.md</code>.</div>
+  </div>
+</section>
+
+<!-- 18 ESCALABILIDAD -->
+<section id="escalabilidad">
+  <div class="wrap">
+    <div class="eyebrow">18 · Escalabilidad y expansión</div>
+    <h2>Cada formato reutiliza el contenido validado</h2>
+    <div class="grid-3">
+      <div class="card"><h3>Audiolibro y podcast</h3><p>El libro por capítulos como serie de audio, con episodios de muestra para atraer lectores.</p></div>
+      <div class="card"><h3>Edición en inglés</h3><p>Ebook y audio en inglés para llegar a lectores de ciencia y viaje de todo el mundo.</p></div>
+      <div class="card"><h3>Edición visual premium</h3><p>Versión con más imágenes en diseño fijo o PDF ilustrado, a un precio mayor.</p></div>
+      <div class="card"><h3>Edición física</h3><p>Bajo demanda y, si hay demanda, una edición de colección con preventa.</p></div>
+      <div class="card"><h3>Edición escolar y universitaria</h3><p>Guías didácticas y licencias para instituciones. Conecta con tu proyecto de plataforma educativa.</p></div>
+      <div class="card"><h3>Colección y marca</h3><p>Volúmenes futuros por región o por tema, contenido audiovisual, comunidad de lectores y experiencias turísticas curadas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 ACCIONES -->
+<section id="acciones">
+  <div class="wrap">
+    <div class="eyebrow">19 · Recomendaciones estratégicas priorizadas</div>
+    <h2>Qué hacer primero y qué puede esperar</h2>
+
+    <div class="rec-group rec-crit">
+      <div class="rec-head"><span class="rec-dot"></span><h4>🔴 Críticas</h4></div>
+      <div class="rec-item"><div class="title">Elegir el escenario de ritmo</div><div class="why">Con dos sesiones por semana, el borrador completo toma entre uno y tres años según cómo se usen. Decidirlo ahora evita un plan que no se puede cumplir (sección 17).</div></div>
+      <div class="rec-item"><div class="title">Resolver el tema tributario antes de vender</div><div class="why">Completar la entrevista fiscal de KDP, consultar con un contador la retención del 30 % en Amazon.com y la declaración en Perú. Afecta precio, tienda prioritaria y punto de equilibrio.</div></div>
+      <div class="rec-item"><div class="title">Hacer el benchmark digital en Amazon</div><div class="why">Fija precio, extensión y volumen esperado con datos reales. Es gratuito y evita decidir a ciegas.</div></div>
+      <div class="rec-item"><div class="title">Decidir la arquitectura del archivo: reflowable híbrido</div><div class="why">Determina el peso, el costo por venta y el plan de imágenes. Sin esa decisión no se puede maquetar ni presupuestar.</div></div>
+      <div class="rec-item"><div class="title">Empezar a construir audiencia ya</div><div class="why">En Amazon no existe estantería. Sin gente esperando el día del lanzamiento, la visibilidad es mínima.</div></div>
+    </div>
+
+    <div class="rec-group rec-alta">
+      <div class="rec-head"><span class="rec-dot"></span><h4>🟠 Alta prioridad</h4></div>
+      <div class="rec-item"><div class="title">Decidir el nombre; marca e ISBN con el título cerrado</div><div class="why">El nombre se puede decidir pronto y probar en miniatura. El ISBN es gratuito y rápido: se pide cerca de la publicación. La marca, si se registra, apenas el nombre sea definitivo.</div></div>
+      <div class="rec-item"><div class="title">Plan de imágenes y licencias por capítulo</div><div class="why">Controla peso, costo y riesgo legal. Licencias que cubran audio, impreso y traducciones.</div></div>
+      <div class="rec-item"><div class="title">Portada y nombre probados en miniatura</div><div class="why">Es lo primero que ve el comprador. Probar con varias personas antes de decidir.</div></div>
+      <div class="rec-item"><div class="title">Protocolo de revisión científica por parte</div><div class="why">Convenio con una universidad o instituto; empezar por las partes IV y V, las más delicadas.</div></div>
+      <div class="rec-item"><div class="title">Ajustar el arranque y los títulos sensibles</div><div class="why">Abrir con una escena humana y reformular el título de la parte V para evitar la lectura sensacionalista.</div></div>
+    </div>
+
+    <div class="rec-group rec-media">
+      <div class="rec-head"><span class="rec-dot"></span><h4>🟡 Prioridad media</h4></div>
+      <div class="rec-item"><div class="title">Escribir con el audiolibro en mente</div><div class="why">Texto que se sostenga sin imágenes. Ahorra reescritura en la fase 2.</div></div>
+      <div class="rec-item"><div class="title">Elegir entre KDP Select y distribución amplia</div><div class="why">Con datos del benchmark y de las primeras ventas, no por intuición.</div></div>
+      <div class="rec-item"><div class="title">Pruebas de precio tras el lanzamiento</div><div class="why">Medir sensibilidad dentro de la banda de regalía del 70 %.</div></div>
+    </div>
+
+    <div class="rec-group rec-baja">
+      <div class="rec-head"><span class="rec-dot"></span><h4>🟢 Futuras mejoras</h4></div>
+      <div class="rec-item"><div class="title">Edición en inglés y mercado internacional</div><div class="why">Tiene sentido después de validar el libro en español.</div></div>
+      <div class="rec-item"><div class="title">Edición física y edición visual premium</div><div class="why">Solo con demanda comprobada. Impresión bajo demanda primero, offset después.</div></div>
+      <div class="rec-item"><div class="title">Plataforma educativa y canal institucional</div><div class="why">Extensión natural de largo plazo, cuando el libro ya tenga reputación.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 VEREDICTO -->
+<section id="veredicto" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="eyebrow">20 · Veredicto final</div>
+    <div class="verdict">
+      <p class="big">Con el enfoque digital primero, el comité ve un proyecto <em>más viable y más ágil</em>, con un concepto sólido y una barrera de capital mucho menor. Lo que decidirá si llega a ser obra de referencia ya no es el dinero para imprimir, sino la calidad del contenido, la identidad y la audiencia.</p>
+      <p style="color:var(--paper-dim); margin-top:20px; font-size:1rem;">La decisión de publicar en Amazon, luego en audio y dejar el físico para después es coherente con un proyecto independiente: cada etapa se paga con la anterior y el libro se puede corregir y actualizar. A cambio, hay que asumir tres realidades: sin estantería la visibilidad se construye, el peso de las imágenes cuesta dinero en cada venta y las regalías de Amazon.com tendrían una retención que hay que planificar con un contador.</p>
+      <p style="color:var(--paper-dim); margin-top:20px; font-size:1rem;">Para acercarse a "la obra de referencia definitiva sobre los Andes" hay que reforzar cuatro cosas: el protocolo de revisión científica (sección 07), la identidad y la portada (sección 08), la audiencia previa al lanzamiento (sección 12) y la claridad tributaria (sección 14). Ninguna requiere un gran presupuesto. <b style="color:var(--paper);">Todas se pueden empezar esta semana.</b></p>
+      <p style="color:var(--paper-dim); margin-top:20px; font-size:1rem;">El recurso escaso ya no es el dinero: es el tiempo. Con dos sesiones por semana, el plan honesto se mide en años y no en meses, salvo que el primer ebook sea un volumen más corto. Esa es la decisión que ordena todas las demás (sección 17).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Auditoría estratégica 360° · Versión 3 (10 de diciembre de 2026) · Estrategia digital primero · Comité de expertos (simulado)<br>
+  Versión 3 alineada con el índice maestro del proyecto (00_GESTION/INDICE_MAESTRO.md) y revisada con asistencia de IA; los cambios están documentados en 06_REVISIONES.<br>
+  Cifras de plataformas, impuestos, trámites y costos tomadas de fuentes públicas consultadas; confirmar montos y reglas vigentes antes de decidir.
+</footer>
+
+
+<script>
+(function(){
+  var KEY = 'andes-guia-escritura-v3';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ return {}; } }
+  function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  var state = load();
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#guia input[type=checkbox]'));
+  function refresh(){
+    var done = 0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    var total = boxes.length;
+    var pct = total ? Math.round(done*100/total) : 0;
+    document.getElementById('gb-fill').style.width = pct + '%';
+    document.getElementById('gb-num').textContent = done + ' de ' + total + ' tareas (' + pct + ' %)';
+    document.querySelectorAll('#guia details.chap').forEach(function(d){
+      var id = d.getAttribute('data-chap');
+      var inner = d.querySelectorAll('input[type=checkbox]');
+      var c = 0; inner.forEach(function(b){ if(b.checked) c++; });
+      var el = d.querySelector('[data-prog="'+id+'"]');
+      if(el){ el.textContent = c + '/' + inner.length; el.className = 'cprog' + (c === inner.length && inner.length ? ' done' : ''); }
+    });
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-id');
+    b.checked = !!state[id];
+    b.addEventListener('change', function(){ state[id] = b.checked; if(!b.checked) delete state[id]; save(state); refresh(); });
+  });
+  document.getElementById('gb-next').addEventListener('click', function(){
+    var nx = boxes.filter(function(b){ return !b.checked; })[0];
+    document.querySelectorAll('.hl-next').forEach(function(x){ x.classList.remove('hl-next'); });
+    if(!nx){ document.getElementById('gb-num').textContent = 'Todo completado'; return; }
+    var d = nx.closest('details'); if(d) d.open = true;
+    var lab = nx.closest('label'); lab.classList.add('hl-next');
+    lab.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  document.getElementById('gb-open').addEventListener('click', function(){ document.querySelectorAll('#guia details.chap').forEach(function(d){ d.open = true; }); });
+  document.getElementById('gb-close').addEventListener('click', function(){ document.querySelectorAll('#guia details.chap').forEach(function(d){ d.open = false; }); });
+  document.getElementById('gb-reset').addEventListener('click', function(){
+    if(window.confirm && !window.confirm('¿Reiniciar todo el avance de la guía?')) return;
+    state = {}; save(state); boxes.forEach(function(b){ b.checked = false; }); refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

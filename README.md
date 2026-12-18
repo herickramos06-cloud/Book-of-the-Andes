@@ -3,7 +3,7 @@
 Proyecto de divulgación científica y narrativa sobre la cordillera de los Andes, sus sistemas naturales, biodiversidad, culturas y relaciones socioambientales.
 
 ## Estado
-- Repositorio: privado inicialmente.
+- Repositorio: público en GitHub, [herickramos06-cloud/Book-of-the-Andes](https://github.com/herickramos06-cloud/Book-of-the-Andes), por decisión del autor (2026-12-17).
 - Formato principal: Markdown (`.md`).
 - Control de versiones: Git.
 - Sesiones editoriales: martes y jueves, 8:00–9:00 p. m. (hora local).
@@ -48,9 +48,7 @@ Proyecto de divulgación científica y narrativa sobre la cordillera de los Ande
 ## Inicio rápido
 
 ```bash
-git init
-git add .
-git commit -m "chore: initialize Libro de los Andes repository"
+git clone https://github.com/herickramos06-cloud/Book-of-the-Andes.git
 ```
 
-Antes de publicar el repositorio, revisar derechos de uso de imágenes, textos de terceros y bibliografía. Mantenerlo privado mientras se organiza el material.
+El repositorio es público: todo lo que se sube queda a la vista. Antes de subir imágenes, textos de terceros o bibliografía, revisar sus derechos de uso y registrar autoría, procedencia y licencia (ver `05_RECURSOS/README.md`).

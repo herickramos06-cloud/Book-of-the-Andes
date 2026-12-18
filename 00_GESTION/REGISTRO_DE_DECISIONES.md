@@ -6,7 +6,7 @@ Solo el autor aprueba decisiones. Lo que propone la IA entra como «Propuesta» 
 
 | Fecha | Decisión | Motivo | Estado |
 |---|---|---|---|
-| 2026-12-10 | Repositorio privado inicialmente | Organizar y proteger el proyecto antes de una eventual publicación | Aprobada |
+| 2026-12-10 | Repositorio privado inicialmente | Organizar y proteger el proyecto antes de una eventual publicación | Sustituida el 2026-12-17: el repositorio es público |
 | 2026-12-10 | Autonomía semiautónoma de agentes | Permitir investigación y documentación con escritura limitada | Aprobada |
 | 2026-12-10 | Notas originales protegidas | Preservar autoría y trazabilidad | Aprobada |
 | 2026-12-10 | Sesiones martes y jueves, 8–9 p. m. | Horario de trabajo del proyecto | Aprobada |
@@ -18,7 +18,7 @@ Solo el autor aprueba decisiones. Lo que propone la IA entra como «Propuesta» 
 | 2026-12-10 | El índice maestro es la referencia: si el índice general o la guía difieren, se corrigen ellos | Evitar que los documentos vuelvan a contradecirse | Propuesta |
 | 2026-12-10 | Guía estratégica v3 ([GUIA_ESTRATEGICA_v3.html](GUIA_ESTRATEGICA_v3.html)) sustituye a la v2 | Corrige cinco datos y recalcula plazos para dos sesiones por semana; detalle en `06_REVISIONES/` | Propuesta |
 | 2026-12-17 | Renombrar los archivos de las notas a `nota_01`, `nota_02` y `nota_03`, y corregir el número en su título | Autorización expresa del autor; el texto de las notas no cambia | Aprobada y hecha |
-| 2026-12-17 | Subir el proyecto a un repositorio privado en GitHub | Pedido del autor; el README ya preveía un repositorio privado | Aprobada |
+| 2026-12-17 | Subir el proyecto a GitHub como repositorio público: [herickramos06-cloud/Book-of-the-Andes](https://github.com/herickramos06-cloud/Book-of-the-Andes) | Decisión del autor, tomada después de que se le advirtió que las notas, el índice y la guía quedan visibles para cualquiera | Aprobada y hecha |
 
 ## Decisiones pendientes del autor
 

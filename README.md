@@ -6,9 +6,9 @@ Proyecto de divulgación científica y narrativa sobre la cordillera de los Ande
 - Repositorio: público en GitHub, [herickramos06-cloud/Book-of-the-Andes](https://github.com/herickramos06-cloud/Book-of-the-Andes), por decisión del autor (2026-12-17).
 - Formato principal: Markdown (`.md`).
 - Control de versiones: Git.
-- Sesiones editoriales: martes y jueves, 8:00–9:00 p. m. (hora local).
+- Sesiones de escritura: martes y jueves, 8:00–9:00 p. m. (hora local), más días ocasionales. Los agentes investigan entre sesiones.
 - Principio de autoría: las notas originales y los textos aprobados no se modifican sin autorización explícita.
-- Estrategia de publicación (por confirmar): digital primero (ebook, luego audiolibro, edición física opcional).
+- Estrategia de publicación: digital primero (ebook, luego audiolibro, y edición física si el proyecto crece o hay demanda), por volúmenes. El primero es el Volumen 1: Apertura y Partes I y II.
 - Índice: v2 de 6 partes y 23 capítulos, aprobado por el autor el 2026-12-17.
 
 ## Documentos clave

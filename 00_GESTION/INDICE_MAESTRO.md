@@ -64,12 +64,14 @@ Los archivos se renombraron el 2026-12-17, con autorización del autor, para que
 | **Parte II — Vida entre las nubes** | Entrada + caps. 6–11 | 12.300–18.500 |
 | **Parte III — Montaña hecha cultura** | Entrada + caps. 12–14 | 6.300–9.500 |
 | **Parte IV — Universo andino** | Entrada + caps. 15–17 | 6.300–9.500 |
-| **Parte V — Secretos de una civilización** | Entrada + caps. 18–20 | 6.300–9.500 |
+| **Parte V — Secretos de una civilización: lo que sabemos del ingenio andino** | Entrada + caps. 18–20 | 6.300–9.500 |
 | **Parte VI — Futuro de los Andes** | Entrada + caps. 21–23 | 6.300–9.500 |
 | **Cierre** | Epílogo | 1.000–1.500 |
 | **Total: 6 partes, 23 capítulos** | 32 piezas de texto + material final | **≈ 50.000–76.000** |
 
-Eso equivale a unas 170–250 páginas de ebook y a 5,5–8,5 horas de audiolibro (a unas 9.000 palabras por hora).
+El libro se publica por volúmenes (decisión del 2026-12-17). El **Volumen 1** reúne la Apertura y las Partes I y II: unas 24.000–36.000 palabras. Las Partes III a VI y el epílogo saldrán en volúmenes siguientes.
+
+El libro completo equivale a unas 170–250 páginas de ebook y a 5,5–8,5 horas de audiolibro (a unas 9.000 palabras por hora).
 
 ### Reglas de cada capítulo
 
@@ -698,9 +700,9 @@ Cosmovisión y conocimiento. Objetivo: explicar cómo se pensaba y se piensa el 
 
 ---
 
-### Parte V — Secretos de una civilización
+### Parte V — Secretos de una civilización: lo que sabemos del ingenio andino
 
-Ingenio andino. El título es tuyo; el comité sugiere acompañarlo con un subtítulo sobrio (por ejemplo, «El ingenio andino, con evidencia») para alejarlo de la pseudohistoria: decisión pendiente. Objetivo: mostrar logros reales con evidencia.
+Ingenio andino. El subtítulo, aprobado el 2026-12-17, aleja el título de la lectura sensacionalista y de la pseudohistoria. Objetivo: mostrar logros reales con evidencia.
 
 **Entrada de la parte (300–500 palabras):** qué se sabe, qué se debate y qué es especulación; las tres etiquetas que usará la parte.
 
@@ -927,14 +929,20 @@ Estas piezas dan rigor y valor de consulta sin aumentar demasiado el peso del ar
 
 ## 5. Orden de escritura sugerido
 
-El orden de lectura no tiene que ser el orden de escritura. Propuesta, empezando por donde ya hay notas tuyas:
+El orden de lectura no tiene que ser el orden de escritura. Propuesta, empezando por donde ya hay notas tuyas.
+
+**Volumen 1**
 
 1. **Introducción** (la tesis ya está en la Nota 1).
 2. **Caps. 4 y 5**, la altura y los pisos ecológicos (Nota 1).
-3. **Parte II completa** como parte piloto: entrada (Nota 2), cap. 7 (Nota 3) y luego los caps. 6, 8, 9, 10 y 11.
+3. **Parte II completa**: entrada (Nota 2), cap. 7 (Nota 3) y luego los caps. 6, 8, 9, 10 y 11.
 4. **Caps. 1, 2 y 3**, para cerrar la Parte I.
-5. **Partes III, IV, V y VI**, en orden.
-6. **Epílogo y Prólogo** al final, cuando la voz del libro ya esté asentada. El prólogo entra en la muestra gratuita de Amazon y merece escribirse con el libro entero en la cabeza.
+5. **Prólogo y cierre del volumen**, cuando la voz ya esté asentada. El prólogo entra en la muestra gratuita de Amazon y merece escribirse con el volumen entero en la cabeza.
+
+**Volúmenes siguientes**
+
+6. **Partes III, IV, V y VI**, en orden.
+7. **Epílogo** al final del libro.
 
 El cap. 9 (hongos y microorganismos) y las Partes IV y V necesitan más tiempo de investigación y de búsqueda de revisores: conviene empezar esa investigación antes de que les toque el turno.
 
@@ -944,14 +952,16 @@ El cap. 9 (hongos y microorganismos) y las Partes IV y V necesitan más tiempo d
 
 - **Índice aprobado tal como está**, con los títulos de capítulo propuestos, 2.000–3.000 palabras por capítulo y el cap. 6 como puente antes del reino animal. Cualquiera de estos puntos se puede reabrir: el cambio se hace primero aquí.
 - **Archivos de las notas renombrados** a 01, 02 y 03.
+- **Título de la Parte V:** «Secretos de una civilización: lo que sabemos del ingenio andino».
+- **Ritmo:** las dos sesiones son de escritura y el libro se publica por volúmenes; el primero es el Volumen 1 (Apertura y Partes I y II). Detalle en [PLAN_DE_TRABAJO.md](PLAN_DE_TRABAJO.md).
 
 ### Pendientes del autor
 
-1. **Título de la Parte V:** mantener «Secretos de una civilización» tal cual o añadirle un subtítulo sobrio.
-2. **Escenario de ritmo y publicación por volúmenes:** ver [PLAN_DE_TRABAJO.md](PLAN_DE_TRABAJO.md).
+1. **Cierre del Volumen 1:** el epílogo pertenece al libro completo, así que el Volumen 1 necesita un cierre propio que remate la Parte II y anuncie lo que viene. Se decide al terminar la Parte II.
+2. **Reparto de los volúmenes siguientes** (Partes III a VI): también al terminar la Parte II.
 
 ## 7. Historial
 
 - **v1 (índice provisional):** apertura, capítulo I «El territorio andino», capítulo II «La vida en los Andes» y cinco capítulos por desarrollar.
 - **v2 (2026-12-10):** seis partes y 23 capítulos; integra las tres notas, el índice v1 y la guía estratégica v2 con sus correcciones.
-- **v2 aprobada (2026-12-17):** el autor aprueba el índice tal como está; se renombran los archivos de las notas 2 y 3.
+- **v2 aprobada (2026-12-17):** el autor aprueba el índice tal como está; se renombran los archivos de las notas 2 y 3; se añade el subtítulo de la Parte V y se decide publicar por volúmenes.

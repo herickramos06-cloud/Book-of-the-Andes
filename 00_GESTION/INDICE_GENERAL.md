@@ -39,7 +39,7 @@ Marca la casilla cuando el autor apruebe la pieza, no cuando exista un borrador.
 - [ ] 16. Cosmovisión: tres mundos, una relación
 - [ ] 17. Memoria sin alfabeto: los quipus
 
-## Parte V — Secretos de una civilización
+## Parte V — Secretos de una civilización: lo que sabemos del ingenio andino
 - [ ] Entrada de la parte
 - [ ] 18. Cultivar en vertical
 - [ ] 19. Caminos, puentes y piedra
@@ -58,6 +58,8 @@ Marca la casilla cuando el autor apruebe la pieza, no cuando exista un borrador.
 ## Totales
 
 6 partes · 23 capítulos · prólogo, introducción, seis entradas de parte y epílogo · unas 50.000–76.000 palabras.
+
+Se publica por volúmenes. **Volumen 1:** Apertura y Partes I y II (unas 24.000–36.000 palabras). Las Partes III a VI y el epílogo van en volúmenes siguientes.
 
 ## Nota
 

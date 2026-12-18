@@ -46,6 +46,7 @@ Toda revisión editorial debe incluir:
 
 ## Git y cambios
 - Trabajar preferentemente en ramas separadas.
+- Mensajes de commit en inglés, con el formato `Tipo: Resumen breve`: el tipo y la primera palabra del resumen van con mayúscula inicial. Ejemplos: `Docs: Add note 4 on Andean plants`, `Chore: Update the general index`. El cuerpo del mensaje, si lo hay, también en inglés.
 - No hacer merge a la rama principal.
 - No publicar ni cambiar la visibilidad del repositorio.
 - No modificar permisos, secretos ni configuración de acceso.
